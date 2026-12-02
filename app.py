@@ -31,7 +31,8 @@ def create_app(test_config=None, service=None):
     from engineering import install
     install(app, service)
 
-    from services import recommendations
+    from services import saved, recommendations
+    saved.register(app)
     recommendations.register(app)
     def versioned_incidents():
         result = app.view_functions['incidents']()

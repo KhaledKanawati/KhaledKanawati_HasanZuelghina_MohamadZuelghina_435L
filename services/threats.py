@@ -1,6 +1,7 @@
 import re
 from common import *
 from db import one, many, run
+from engineering import cached_threats
 K = '/Khaled_Kanawati'
 THREAT_TYPES = ('IP Address', 'Domain', 'File Hash', 'Malware Signature', 'Other Indicators')
 
@@ -34,12 +35,12 @@ def register(app):
     @route(K + '/threats', methods=['GET'])
     @auth(ADMIN, ANALYST, AUDITOR)
     def threats():
-        return many('SELECT * FROM threats ORDER BY id')
+        return cached_threats('list', lambda: many('SELECT * FROM threats ORDER BY id'))
 
     @route(K + '/threats/search', methods=['GET'])
     @auth(ADMIN, ANALYST, AUDITOR)
     def threats_search():
-        return search('threats', ('type', 'value', 'severity', 'source'), exact=('type', 'severity'))
+        return cached_threats(('search', request.query_string), lambda: search('threats', ('type', 'value', 'severity', 'source'), exact=('type', 'severity')))
 
     @route(K + '/threats/<int:id>', methods=['GET'])
     @auth(ADMIN, ANALYST, AUDITOR)
