@@ -31,6 +31,20 @@ def create_app(test_config=None, service=None):
     from engineering import install
     install(app, service)
 
+    from services import recommendations
+    recommendations.register(app)
+    def versioned_incidents():
+        result = app.view_functions['incidents']()
+        if not isinstance(result, list):
+            return result
+        return {'version': 2, 'items': result}
+
+    versioned_incidents.allowed_roles = app.view_functions['incidents'].allowed_roles
+
+    # V2 changes the response envelope while preserving the original route.
+    app.add_url_rule('/v2/Mohamad_Zuelghina/incidents', endpoint='incidents_v2',
+                     view_func=versioned_incidents, methods=['GET'])
+
     @app.after_request
     def response_metadata(response):
         from flask import g

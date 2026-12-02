@@ -29,6 +29,8 @@ def gateway():
     @app.route('/<path:path>', methods=['GET', 'POST', 'PUT', 'DELETE'])
     def forward(path):
         parts = path.split('/')
+        if parts[0] == 'v2':
+            parts = parts[1:]
         group = parts[1] if len(parts) > 1 else ''
         if group == 'actions':
             group = 'playbooks'
@@ -47,7 +49,7 @@ def gateway():
         except HTTPError as err:
             return Response(err.read(), err.code, content_type='application/json')
         except URLError:
-            return jsonify(status='error', message='Service is unavailable'), 502
+            return jsonify(status='error', message='Service is unavailable'), 503
 
     app.run(host='127.0.0.1', port=int(os.environ.get('GATEWAY_PORT', '5000')), use_reloader=False)
 

@@ -1,3 +1,4 @@
+import heapq
 from flask import current_app
 from common import *
 from db import many
@@ -26,11 +27,17 @@ def register(app):
             counts[value] = counts.get(value, 0) + 1
         return counts
 
+    @route(M + '/reports/dependencies', methods=['GET'])
+    @auth(ADMIN, AUDITOR)
+    def dependency_states():
+        return {name: {'state': breaker.state, 'failures': breaker.failures}
+                for name, breaker in current_app.extensions['breakers'].items()}
+
     @route(M + '/reports/summary', methods=['GET'])
     @auth(ADMIN, AUDITOR)
     def summary():
         incidents, threats = rows('incidents'), rows('threats')
-        recent_logs = sorted(rows('logs'), key=lambda x: x['id'], reverse=True)[:5]
+        recent_logs = heapq.nlargest(5, rows('logs'), key=lambda x: x['id'])
         return {'users': len(rows('users')), 'assets': len(rows('assets')),
                 'open_incidents': sum(x['status'] == 'Open' for x in incidents),
                 'critical_threats': sum(x['severity'] == 'Critical' for x in threats),
@@ -40,7 +47,12 @@ def register(app):
     @route(M + '/reports/incidents', methods=['GET'])
     @auth(ADMIN, AUDITOR)
     def incident_report():
+        severity = request.args.get('severity')
+        if severity:
+            choice(severity, LEVELS, 'severity')
         records = rows('incidents')
+        if severity:
+            records = [r for r in records if r['severity'] == severity]
         return {'total': len(records), 'by_severity': grouped(records, 'severity'),
                 'by_status': grouped(records, 'status')}
 
@@ -57,7 +69,7 @@ def register(app):
         records = rows('threats')
         return {'total': len(records), 'by_severity': grouped(records, 'severity'),
                 'by_type': grouped(records, 'type'),
-                'recent': sorted(records, key=lambda x: x['id'], reverse=True)[:5]}
+                'recent': heapq.nlargest(5, records, key=lambda x: x['id'])}
 
     @route(M + '/reports/vulnerabilities', methods=['GET'])
     @auth(ADMIN, AUDITOR)
