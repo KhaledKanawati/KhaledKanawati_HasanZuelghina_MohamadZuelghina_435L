@@ -5,3 +5,11 @@ data/*.db
 data/*.db-*
 *.pyc
 .env
+
+artifacts/
+**/target/
+**/.pybuilder/
+.coverage*
+htmlcov/
+*.prof
+*.lprof

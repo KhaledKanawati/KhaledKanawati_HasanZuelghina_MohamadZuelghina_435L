@@ -81,7 +81,7 @@ def public_user(user):
 
 
 def token_for(user):
-    signer = URLSafeTimedSerializer(current_app.config['SECRET_KEY'])
+    signer = current_app.extensions['signer'] if current_app.config.get('OPTIMIZE', True) else URLSafeTimedSerializer(current_app.config['SECRET_KEY'])
     return signer.dumps(user['id'], salt='login')
 
 
@@ -94,7 +94,7 @@ def auth(*roles):
                 audit('denied', f'Missing token for {request.method} {request.path}', 'Warning', request.path)
                 return api_error(401, 'Bearer token required')
             try:
-                signer = URLSafeTimedSerializer(current_app.config['SECRET_KEY'])
+                signer = current_app.extensions['signer'] if current_app.config.get('OPTIMIZE', True) else URLSafeTimedSerializer(current_app.config['SECRET_KEY'])
                 user_id = signer.loads(header[7:], salt='login', max_age=86400)
             except (BadSignature, SignatureExpired):
                 audit('denied', f'Invalid token for {request.method} {request.path}', 'Warning', request.path)
@@ -122,7 +122,9 @@ def deny(message='User does not have permission to perform this operation'):
 def audit(action, description, severity='Information', service=None, user_id=None):
     if user_id is None:
         user_id = getattr(g, 'user', {}).get('id')
-    actor = one('SELECT username FROM users WHERE id=?', (user_id,)) if user_id else None
+    actor = getattr(g, 'user', None) if current_app.config.get('OPTIMIZE', True) else None
+    if not actor or actor['id'] != user_id:
+        actor = one('SELECT username FROM users WHERE id=?', (user_id,)) if user_id else None
     run('INSERT INTO logs(user_id,actor_name,action,description,severity,service) VALUES(?,?,?,?,?,?)',
         (user_id, actor['username'] if actor else None, action, description, severity, service or request.path))
 
@@ -192,14 +194,28 @@ def service_call(group, path, data=None):
     headers = {'Authorization': request.headers.get('Authorization', '')}
     if data is not None:
         headers['Content-Type'] = 'application/json'
+    if group not in urls:
+        from engineering import Unavailable
+        raise Unavailable(f'{group} service is not configured')
     outgoing = Request(urls[group] + path,
                        data=json.dumps(data).encode() if data is not None else None,
                        headers=headers, method='POST' if data is not None else 'GET')
-    try:
-        with urlopen(outgoing, timeout=10) as reply:
-            return json.load(reply)
-    except (HTTPError, URLError):
-        fail(502, f'{group} service is unavailable')
+    from engineering import Breaker, Unavailable
+    def send():
+        try:
+            with urlopen(outgoing, timeout=current_app.config['DEPENDENCY_TIMEOUT']) as reply:
+                return json.load(reply)
+        except HTTPError as err:
+            if err.code < 500:
+                fail(err.code, f'{group} service rejected the request')
+            raise Unavailable(f'{group} service is unavailable') from None
+        except (URLError, OSError, TimeoutError):
+            raise Unavailable(f'{group} service is unavailable') from None
+    breakers = current_app.extensions['breakers']
+    breaker = breakers.setdefault(group, Breaker(current_app.config['BREAKER_THRESHOLD'],
+                                                current_app.config['BREAKER_COOLDOWN']))
+    return breaker.call(send)
+
 
 
 def notify(user_id, title, message, kind, severity):

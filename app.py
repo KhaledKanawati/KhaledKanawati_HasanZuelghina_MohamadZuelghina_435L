@@ -13,6 +13,8 @@ def create_app(test_config=None, service=None):
         DATABASE=os.environ.get('DATABASE', os.path.join(os.path.dirname(__file__), 'data', 'security.db')),
         SECRET_KEY=os.environ.get('SECRET_KEY') or secrets.token_urlsafe(32),
     )
+    from engineering import settings
+    app.config.update(settings())
     if test_config:
         app.config.update(test_config)
     os.makedirs(os.path.dirname(app.config['DATABASE']) or '.', exist_ok=True)
@@ -26,12 +28,24 @@ def create_app(test_config=None, service=None):
                    vulnerabilities, notifications, playbooks):
         module.register(app)
 
+    from engineering import install
+    install(app, service)
+
+    @app.after_request
+    def response_metadata(response):
+        from flask import g
+        if hasattr(g, 'cache_result'):
+            response.headers['X-Cache'] = g.cache_result
+        return response
+
     if service:
         @app.before_request
         def limit_service():
-            if request.path == '/health':
+            if request.path in ('/health', '/health/live', '/health/ready'):
                 return
             parts = request.path.strip('/').split('/')
+            if parts[0] == 'v2':
+                parts = parts[1:]
             group = parts[1] if len(parts) > 1 else ''
             if group == 'actions':
                 group = 'playbooks'
@@ -45,6 +59,11 @@ def create_app(test_config=None, service=None):
     @app.errorhandler(sqlite3.IntegrityError)
     def db_error(err):
         return jsonify(status='error', message='Record conflicts with an existing record or a required relationship'), 409
+
+    @app.errorhandler(sqlite3.OperationalError)
+    def db_unavailable(err):
+        app.logger.error('Database operation failed in %s', service or 'combined')
+        return jsonify(status='error', message='Database is temporarily unavailable'), 503
 
     @app.get('/health')
     def health():

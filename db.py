@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS action_history (
 
 class Database:
     def __init__(self, path):
-        self._conn = sqlite3.connect(path)
+        self._conn = sqlite3.connect(path, timeout=10)
         self._conn.row_factory = sqlite3.Row
         self._conn.execute('PRAGMA foreign_keys = ON')
 
@@ -83,6 +83,7 @@ class Database:
         if 'actor_name' not in [row['name'] for row in self._conn.execute('PRAGMA table_info(logs)')]:
             self._conn.execute('ALTER TABLE logs ADD COLUMN actor_name TEXT')
             self._conn.execute('UPDATE logs SET actor_name=(SELECT username FROM users WHERE users.id=logs.user_id)')
+        self._conn.executescript(EXTRA_SCHEMA)
         self._conn.commit()
 
     def one(self, sql, args=()):
@@ -90,7 +91,9 @@ class Database:
         return dict(row) if row else None
 
     def many(self, sql, args=()):
-        return [dict(row) for row in self._conn.execute(sql, args).fetchall()]
+        cursor = self._conn.execute(sql, args)
+        rows = cursor if current_app.config.get('OPTIMIZE', True) else cursor.fetchall()
+        return [dict(row) for row in rows]
 
     def run(self, sql, args=()):
         cur = self._conn.execute(sql, args)
@@ -127,3 +130,22 @@ def many(sql, args=()):
 
 def run(sql, args=()):
     return get_db().run(sql, args)
+
+EXTRA_SCHEMA = """
+CREATE TABLE IF NOT EXISTS saved_vulnerabilities (
+ user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ vulnerability_id INTEGER NOT NULL REFERENCES vulnerabilities(id) ON DELETE CASCADE,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY(user_id,vulnerability_id)
+);
+CREATE TABLE IF NOT EXISTS cache_versions(name TEXT PRIMARY KEY, version INTEGER NOT NULL);
+INSERT OR IGNORE INTO cache_versions VALUES('threats',0);
+CREATE TRIGGER IF NOT EXISTS threats_cache_insert AFTER INSERT ON threats
+ BEGIN UPDATE cache_versions SET version=version+1 WHERE name='threats'; END;
+CREATE TRIGGER IF NOT EXISTS threats_cache_update AFTER UPDATE ON threats
+ BEGIN UPDATE cache_versions SET version=version+1 WHERE name='threats'; END;
+CREATE TRIGGER IF NOT EXISTS threats_cache_delete AFTER DELETE ON threats
+ BEGIN UPDATE cache_versions SET version=version+1 WHERE name='threats'; END;
+CREATE INDEX IF NOT EXISTS idx_logs_user_id ON logs(user_id,id DESC);
+CREATE INDEX IF NOT EXISTS idx_logs_severity ON logs(severity);
+"""
