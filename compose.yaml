@@ -1,0 +1,336 @@
+{
+  "services": {
+    "users": {
+      "build": {
+        "context": ".",
+        "dockerfile": "services/users/Dockerfile"
+      },
+      "image": "security-users:sprint2",
+      "environment": {
+        "APP_ENV": "production",
+        "SECRET_KEY": "${SECRET_KEY:?Run python tools/configure.py first}",
+        "DATABASE": "/data/security.db",
+        "SERVICE_URLS": "{\"users\": \"http://users:8000\", \"assets\": \"http://assets:8000\", \"incidents\": \"http://incidents:8000\", \"threats\": \"http://threats:8000\", \"logs\": \"http://logs:8000\", \"reports\": \"http://reports:8000\", \"vulnerabilities\": \"http://vulnerabilities:8000\", \"notifications\": \"http://notifications:8000\", \"playbooks\": \"http://playbooks:8000\"}",
+        "FAULT_DEMOS": "${FAULT_DEMOS:-0}",
+        "LOGIN_LIMIT": "${LOGIN_LIMIT:-20}",
+        "LOGIN_WINDOW": "${LOGIN_WINDOW:-60}"
+      },
+      "ports": [
+        "127.0.0.1:5101:8000"
+      ],
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready',timeout=4)"
+        ],
+        "interval": "15s",
+        "timeout": "10s",
+        "start_period": "30s",
+        "retries": 3
+      },
+      "restart": "unless-stopped"
+    },
+    "assets": {
+      "build": {
+        "context": ".",
+        "dockerfile": "services/assets/Dockerfile"
+      },
+      "image": "security-assets:sprint2",
+      "environment": {
+        "APP_ENV": "production",
+        "SECRET_KEY": "${SECRET_KEY:?Run python tools/configure.py first}",
+        "DATABASE": "/data/security.db",
+        "SERVICE_URLS": "{\"users\": \"http://users:8000\", \"assets\": \"http://assets:8000\", \"incidents\": \"http://incidents:8000\", \"threats\": \"http://threats:8000\", \"logs\": \"http://logs:8000\", \"reports\": \"http://reports:8000\", \"vulnerabilities\": \"http://vulnerabilities:8000\", \"notifications\": \"http://notifications:8000\", \"playbooks\": \"http://playbooks:8000\"}",
+        "FAULT_DEMOS": "${FAULT_DEMOS:-0}"
+      },
+      "ports": [
+        "127.0.0.1:5102:8000"
+      ],
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready',timeout=4)"
+        ],
+        "interval": "15s",
+        "timeout": "10s",
+        "start_period": "30s",
+        "retries": 3
+      },
+      "restart": "unless-stopped"
+    },
+    "incidents": {
+      "build": {
+        "context": ".",
+        "dockerfile": "services/incidents/Dockerfile"
+      },
+      "image": "security-incidents:sprint2",
+      "environment": {
+        "APP_ENV": "production",
+        "SECRET_KEY": "${SECRET_KEY:?Run python tools/configure.py first}",
+        "DATABASE": "/data/security.db",
+        "SERVICE_URLS": "{\"users\": \"http://users:8000\", \"assets\": \"http://assets:8000\", \"incidents\": \"http://incidents:8000\", \"threats\": \"http://threats:8000\", \"logs\": \"http://logs:8000\", \"reports\": \"http://reports:8000\", \"vulnerabilities\": \"http://vulnerabilities:8000\", \"notifications\": \"http://notifications:8000\", \"playbooks\": \"http://playbooks:8000\"}",
+        "FAULT_DEMOS": "${FAULT_DEMOS:-0}"
+      },
+      "ports": [
+        "127.0.0.1:5103:8000"
+      ],
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready',timeout=4)"
+        ],
+        "interval": "15s",
+        "timeout": "10s",
+        "start_period": "30s",
+        "retries": 3
+      },
+      "restart": "unless-stopped"
+    },
+    "threats": {
+      "build": {
+        "context": ".",
+        "dockerfile": "services/threats/Dockerfile"
+      },
+      "image": "security-threats:sprint2",
+      "environment": {
+        "APP_ENV": "production",
+        "SECRET_KEY": "${SECRET_KEY:?Run python tools/configure.py first}",
+        "DATABASE": "/data/security.db",
+        "SERVICE_URLS": "{\"users\": \"http://users:8000\", \"assets\": \"http://assets:8000\", \"incidents\": \"http://incidents:8000\", \"threats\": \"http://threats:8000\", \"logs\": \"http://logs:8000\", \"reports\": \"http://reports:8000\", \"vulnerabilities\": \"http://vulnerabilities:8000\", \"notifications\": \"http://notifications:8000\", \"playbooks\": \"http://playbooks:8000\"}",
+        "FAULT_DEMOS": "${FAULT_DEMOS:-0}"
+      },
+      "ports": [
+        "127.0.0.1:5104:8000"
+      ],
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready',timeout=4)"
+        ],
+        "interval": "15s",
+        "timeout": "10s",
+        "start_period": "30s",
+        "retries": 3
+      },
+      "restart": "unless-stopped"
+    },
+    "logs": {
+      "build": {
+        "context": ".",
+        "dockerfile": "services/logs/Dockerfile"
+      },
+      "image": "security-logs:sprint2",
+      "environment": {
+        "APP_ENV": "production",
+        "SECRET_KEY": "${SECRET_KEY:?Run python tools/configure.py first}",
+        "DATABASE": "/data/security.db",
+        "SERVICE_URLS": "{\"users\": \"http://users:8000\", \"assets\": \"http://assets:8000\", \"incidents\": \"http://incidents:8000\", \"threats\": \"http://threats:8000\", \"logs\": \"http://logs:8000\", \"reports\": \"http://reports:8000\", \"vulnerabilities\": \"http://vulnerabilities:8000\", \"notifications\": \"http://notifications:8000\", \"playbooks\": \"http://playbooks:8000\"}",
+        "FAULT_DEMOS": "${FAULT_DEMOS:-0}"
+      },
+      "ports": [
+        "127.0.0.1:5105:8000"
+      ],
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready',timeout=4)"
+        ],
+        "interval": "15s",
+        "timeout": "10s",
+        "start_period": "30s",
+        "retries": 3
+      },
+      "restart": "unless-stopped"
+    },
+    "reports": {
+      "build": {
+        "context": ".",
+        "dockerfile": "services/reports/Dockerfile"
+      },
+      "image": "security-reports:sprint2",
+      "environment": {
+        "APP_ENV": "production",
+        "SECRET_KEY": "${SECRET_KEY:?Run python tools/configure.py first}",
+        "DATABASE": "/data/security.db",
+        "SERVICE_URLS": "{\"users\": \"http://users:8000\", \"assets\": \"http://assets:8000\", \"incidents\": \"http://incidents:8000\", \"threats\": \"http://threats:8000\", \"logs\": \"http://logs:8000\", \"reports\": \"http://reports:8000\", \"vulnerabilities\": \"http://vulnerabilities:8000\", \"notifications\": \"http://notifications:8000\", \"playbooks\": \"http://playbooks:8000\"}",
+        "FAULT_DEMOS": "${FAULT_DEMOS:-0}"
+      },
+      "ports": [
+        "127.0.0.1:5106:8000"
+      ],
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready',timeout=4)"
+        ],
+        "interval": "15s",
+        "timeout": "10s",
+        "start_period": "30s",
+        "retries": 3
+      },
+      "restart": "unless-stopped"
+    },
+    "vulnerabilities": {
+      "build": {
+        "context": ".",
+        "dockerfile": "services/vulnerabilities/Dockerfile"
+      },
+      "image": "security-vulnerabilities:sprint2",
+      "environment": {
+        "APP_ENV": "production",
+        "SECRET_KEY": "${SECRET_KEY:?Run python tools/configure.py first}",
+        "DATABASE": "/data/security.db",
+        "SERVICE_URLS": "{\"users\": \"http://users:8000\", \"assets\": \"http://assets:8000\", \"incidents\": \"http://incidents:8000\", \"threats\": \"http://threats:8000\", \"logs\": \"http://logs:8000\", \"reports\": \"http://reports:8000\", \"vulnerabilities\": \"http://vulnerabilities:8000\", \"notifications\": \"http://notifications:8000\", \"playbooks\": \"http://playbooks:8000\"}",
+        "FAULT_DEMOS": "${FAULT_DEMOS:-0}"
+      },
+      "ports": [
+        "127.0.0.1:5107:8000"
+      ],
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready',timeout=4)"
+        ],
+        "interval": "15s",
+        "timeout": "10s",
+        "start_period": "30s",
+        "retries": 3
+      },
+      "restart": "unless-stopped"
+    },
+    "notifications": {
+      "build": {
+        "context": ".",
+        "dockerfile": "services/notifications/Dockerfile"
+      },
+      "image": "security-notifications:sprint2",
+      "environment": {
+        "APP_ENV": "production",
+        "SECRET_KEY": "${SECRET_KEY:?Run python tools/configure.py first}",
+        "DATABASE": "/data/security.db",
+        "SERVICE_URLS": "{\"users\": \"http://users:8000\", \"assets\": \"http://assets:8000\", \"incidents\": \"http://incidents:8000\", \"threats\": \"http://threats:8000\", \"logs\": \"http://logs:8000\", \"reports\": \"http://reports:8000\", \"vulnerabilities\": \"http://vulnerabilities:8000\", \"notifications\": \"http://notifications:8000\", \"playbooks\": \"http://playbooks:8000\"}",
+        "FAULT_DEMOS": "${FAULT_DEMOS:-0}"
+      },
+      "ports": [
+        "127.0.0.1:5108:8000"
+      ],
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready',timeout=4)"
+        ],
+        "interval": "15s",
+        "timeout": "10s",
+        "start_period": "30s",
+        "retries": 3
+      },
+      "restart": "unless-stopped"
+    },
+    "playbooks": {
+      "build": {
+        "context": ".",
+        "dockerfile": "services/playbooks/Dockerfile"
+      },
+      "image": "security-playbooks:sprint2",
+      "environment": {
+        "APP_ENV": "production",
+        "SECRET_KEY": "${SECRET_KEY:?Run python tools/configure.py first}",
+        "DATABASE": "/data/security.db",
+        "SERVICE_URLS": "{\"users\": \"http://users:8000\", \"assets\": \"http://assets:8000\", \"incidents\": \"http://incidents:8000\", \"threats\": \"http://threats:8000\", \"logs\": \"http://logs:8000\", \"reports\": \"http://reports:8000\", \"vulnerabilities\": \"http://vulnerabilities:8000\", \"notifications\": \"http://notifications:8000\", \"playbooks\": \"http://playbooks:8000\"}",
+        "FAULT_DEMOS": "${FAULT_DEMOS:-0}"
+      },
+      "ports": [
+        "127.0.0.1:5109:8000"
+      ],
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready',timeout=4)"
+        ],
+        "interval": "15s",
+        "timeout": "10s",
+        "start_period": "30s",
+        "retries": 3
+      },
+      "restart": "unless-stopped"
+    }
+  },
+  "volumes": {
+    "security-data": {}
+  },
+  "networks": {
+    "security": {}
+  }
+}
