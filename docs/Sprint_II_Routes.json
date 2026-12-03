@@ -1,0 +1,695 @@
+[
+  {
+    "method": "POST",
+    "route": "/Khaled_Kanawati/users/register",
+    "endpoint": "register_user",
+    "roles": []
+  },
+  {
+    "method": "POST",
+    "route": "/Khaled_Kanawati/users",
+    "endpoint": "create_user",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "POST",
+    "route": "/Khaled_Kanawati/users/login",
+    "endpoint": "login",
+    "roles": []
+  },
+  {
+    "method": "GET",
+    "route": "/Khaled_Kanawati/users",
+    "endpoint": "users",
+    "roles": [
+      "Admin",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Khaled_Kanawati/users/<username>",
+    "endpoint": "user_by_name",
+    "roles": [
+      "Admin",
+      "Auditor",
+      "Employee"
+    ]
+  },
+  {
+    "method": "PUT",
+    "route": "/Khaled_Kanawati/users/<int:id>",
+    "endpoint": "update_user",
+    "roles": [
+      "Admin",
+      "Employee"
+    ]
+  },
+  {
+    "method": "PUT",
+    "route": "/Khaled_Kanawati/users/<int:id>/role",
+    "endpoint": "user_role",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Khaled_Kanawati/users/roles",
+    "endpoint": "roles_and_permissions",
+    "roles": [
+      "Admin",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Khaled_Kanawati/users/<int:id>/roles",
+    "endpoint": "view_user_roles",
+    "roles": [
+      "Admin",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "route": "/Khaled_Kanawati/users/<int:id>/role",
+    "endpoint": "remove_user_role",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "PUT",
+    "route": "/Khaled_Kanawati/users/<int:id>/status",
+    "endpoint": "user_status",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "route": "/Khaled_Kanawati/users/<int:id>",
+    "endpoint": "delete_user",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "POST",
+    "route": "/Hasan_Zuelghina/assets",
+    "endpoint": "create_asset",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Hasan_Zuelghina/assets",
+    "endpoint": "assets",
+    "roles": [
+      "Admin",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Hasan_Zuelghina/assets/search",
+    "endpoint": "assets_search",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Hasan_Zuelghina/assets/<int:id>",
+    "endpoint": "asset",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Hasan_Zuelghina/assets/<int:id>/history",
+    "endpoint": "asset_history",
+    "roles": [
+      "Admin",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "PUT",
+    "route": "/Hasan_Zuelghina/assets/<int:id>",
+    "endpoint": "update_asset",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "route": "/Hasan_Zuelghina/assets/<int:id>",
+    "endpoint": "delete_asset",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "POST",
+    "route": "/Mohamad_Zuelghina/incidents",
+    "endpoint": "create_incident",
+    "roles": [
+      "Admin",
+      "Employee"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Mohamad_Zuelghina/incidents",
+    "endpoint": "incidents",
+    "roles": [
+      "Admin",
+      "Auditor",
+      "Employee",
+      "Analyst"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Mohamad_Zuelghina/incidents/<int:id>",
+    "endpoint": "incident",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Employee",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "PUT",
+    "route": "/Mohamad_Zuelghina/incidents/<int:id>/assign",
+    "endpoint": "assign_incident",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "PUT",
+    "route": "/Mohamad_Zuelghina/incidents/<int:id>/status",
+    "endpoint": "incident_status",
+    "roles": [
+      "Admin",
+      "Analyst"
+    ]
+  },
+  {
+    "method": "POST",
+    "route": "/Mohamad_Zuelghina/incidents/<int:id>/notes",
+    "endpoint": "add_note",
+    "roles": [
+      "Admin",
+      "Analyst"
+    ]
+  },
+  {
+    "method": "POST",
+    "route": "/Khaled_Kanawati/threats",
+    "endpoint": "create_threat",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Khaled_Kanawati/threats",
+    "endpoint": "threats",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Khaled_Kanawati/threats/search",
+    "endpoint": "threats_search",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Khaled_Kanawati/threats/<int:id>",
+    "endpoint": "threat",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "PUT",
+    "route": "/Khaled_Kanawati/threats/<int:id>",
+    "endpoint": "update_threat",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "route": "/Khaled_Kanawati/threats/<int:id>",
+    "endpoint": "delete_threat",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "POST",
+    "route": "/Hasan_Zuelghina/logs",
+    "endpoint": "create_log",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Hasan_Zuelghina/logs",
+    "endpoint": "logs",
+    "roles": [
+      "Admin",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Hasan_Zuelghina/logs/search",
+    "endpoint": "logs_search",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Hasan_Zuelghina/logs/user/<int:user_id>",
+    "endpoint": "user_logs",
+    "roles": [
+      "Admin",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Hasan_Zuelghina/logs/<int:id>",
+    "endpoint": "log",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "route": "/Hasan_Zuelghina/logs/<int:id>",
+    "endpoint": "delete_log",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Mohamad_Zuelghina/reports/dependencies",
+    "endpoint": "dependency_states",
+    "roles": [
+      "Admin",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Mohamad_Zuelghina/reports/summary",
+    "endpoint": "summary",
+    "roles": [
+      "Admin",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Mohamad_Zuelghina/reports/incidents",
+    "endpoint": "incident_report",
+    "roles": [
+      "Admin",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Mohamad_Zuelghina/reports/assets",
+    "endpoint": "asset_report",
+    "roles": [
+      "Admin",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Mohamad_Zuelghina/reports/threats",
+    "endpoint": "threat_report",
+    "roles": [
+      "Admin",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Mohamad_Zuelghina/reports/vulnerabilities",
+    "endpoint": "vulnerability_report",
+    "roles": [
+      "Admin",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Mohamad_Zuelghina/reports/activity",
+    "endpoint": "activity_report",
+    "roles": [
+      "Admin",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "POST",
+    "route": "/Khaled_Kanawati/vulnerabilities",
+    "endpoint": "create_vulnerability",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Khaled_Kanawati/vulnerabilities",
+    "endpoint": "vulnerabilities",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Khaled_Kanawati/vulnerabilities/search",
+    "endpoint": "vulnerability_search",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Khaled_Kanawati/vulnerabilities/<int:id>",
+    "endpoint": "vulnerability",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "PUT",
+    "route": "/Khaled_Kanawati/vulnerabilities/<int:id>",
+    "endpoint": "update_vulnerability",
+    "roles": [
+      "Admin",
+      "Analyst"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "route": "/Khaled_Kanawati/vulnerabilities/<int:id>",
+    "endpoint": "delete_vulnerability",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "POST",
+    "route": "/Hasan_Zuelghina/notifications",
+    "endpoint": "create_notification",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Hasan_Zuelghina/notifications/user/<int:user_id>",
+    "endpoint": "user_notifications",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Employee",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Hasan_Zuelghina/notifications/search",
+    "endpoint": "notifications_search",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Hasan_Zuelghina/notifications/<int:id>",
+    "endpoint": "notification",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Employee",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "PUT",
+    "route": "/Hasan_Zuelghina/notifications/<int:id>/read",
+    "endpoint": "read_notification",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Employee"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "route": "/Hasan_Zuelghina/notifications/<int:id>",
+    "endpoint": "delete_notification",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "POST",
+    "route": "/Mohamad_Zuelghina/playbooks",
+    "endpoint": "create_playbook",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Mohamad_Zuelghina/playbooks",
+    "endpoint": "playbooks",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Mohamad_Zuelghina/playbooks/<int:id>",
+    "endpoint": "playbook",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "POST",
+    "route": "/Mohamad_Zuelghina/playbooks/<int:id>/actions",
+    "endpoint": "create_action",
+    "roles": [
+      "Admin",
+      "Analyst"
+    ]
+  },
+  {
+    "method": "PUT",
+    "route": "/Mohamad_Zuelghina/actions/<int:id>/status",
+    "endpoint": "action_status",
+    "roles": [
+      "Admin",
+      "Analyst"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "route": "/Mohamad_Zuelghina/playbooks/<int:id>",
+    "endpoint": "delete_playbook",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/health/live",
+    "endpoint": "live",
+    "roles": []
+  },
+  {
+    "method": "GET",
+    "route": "/health/ready",
+    "endpoint": "ready",
+    "roles": []
+  },
+  {
+    "method": "GET",
+    "route": "/Khaled_Kanawati/users/_demo/failure/<int:code>",
+    "endpoint": "fault_users",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Hasan_Zuelghina/assets/_demo/failure/<int:code>",
+    "endpoint": "fault_assets",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Mohamad_Zuelghina/incidents/_demo/failure/<int:code>",
+    "endpoint": "fault_incidents",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Khaled_Kanawati/threats/_demo/failure/<int:code>",
+    "endpoint": "fault_threats",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Hasan_Zuelghina/logs/_demo/failure/<int:code>",
+    "endpoint": "fault_logs",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Mohamad_Zuelghina/reports/_demo/failure/<int:code>",
+    "endpoint": "fault_reports",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Khaled_Kanawati/vulnerabilities/_demo/failure/<int:code>",
+    "endpoint": "fault_vulnerabilities",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Hasan_Zuelghina/notifications/_demo/failure/<int:code>",
+    "endpoint": "fault_notifications",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Mohamad_Zuelghina/playbooks/_demo/failure/<int:code>",
+    "endpoint": "fault_playbooks",
+    "roles": [
+      "Admin"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Khaled_Kanawati/vulnerabilities/saved",
+    "endpoint": "saved_vulnerabilities",
+    "roles": [
+      "Admin",
+      "Analyst"
+    ]
+  },
+  {
+    "method": "POST",
+    "route": "/Khaled_Kanawati/vulnerabilities/saved/<int:id>",
+    "endpoint": "save_vulnerability",
+    "roles": [
+      "Admin",
+      "Analyst"
+    ]
+  },
+  {
+    "method": "DELETE",
+    "route": "/Khaled_Kanawati/vulnerabilities/saved/<int:id>",
+    "endpoint": "unsave_vulnerability",
+    "roles": [
+      "Admin",
+      "Analyst"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/Mohamad_Zuelghina/playbooks/recommendations/<int:incident_id>",
+    "endpoint": "recommend_playbooks",
+    "roles": [
+      "Admin",
+      "Analyst",
+      "Auditor"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/v2/Mohamad_Zuelghina/incidents",
+    "endpoint": "incidents_v2",
+    "roles": [
+      "Admin",
+      "Auditor",
+      "Employee",
+      "Analyst"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/health",
+    "endpoint": "health",
+    "roles": []
+  }
+]

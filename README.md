@@ -75,3 +75,7 @@ data/schema.sql                       original tables plus Sprint II additions
 ```
 
 Lists retain their original Sprint I response shape. Live roles are checked on every request, even when threats are cached. In-memory quotas and breakers are process-local. SQLite on a shared local volume suits this lab; it is not a distributed database. No unsupported scalability or universal speedup is claimed.
+
+### Report capture layout
+
+The separate report follows the earlier report format, with service route tables, full-size labelled image spaces and a linked capture index. `docs/Sprint_II_Capture_Plan.json` lists 486 reserved panels, including all 67 business operations and their relevant positive/error cases. See `docs/SPRINT2_CAPTURE_LAYOUT.md`. These are empty placeholders for fresh Sprint II screenshots, not completed evidence. The additional space does not change the original Sprint I report.

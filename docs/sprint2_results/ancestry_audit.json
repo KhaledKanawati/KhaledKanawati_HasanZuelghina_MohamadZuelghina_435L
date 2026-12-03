@@ -1,0 +1,340 @@
+{
+  "baseline": "d90bcaf7c23370fb35c837344a5e4d27df54f253",
+  "head_at_audit": "19232772fdfc47a6c05d7ebceeca08f80411aecd",
+  "all_24_sprint1_commits_are_unchanged_ancestors": true,
+  "original_commits": [
+    [
+      "d90bcaf7c23370fb35c837344a5e4d27df54f253",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-18T20:43:55+03:00",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-18T21:28:13+03:00",
+      "Merge pull request #1 from KhaledKanawati/reviewed-submission-20261018"
+    ],
+    [
+      "e85271d5981ca1fa7f9c63b523aa9f2dcac7c173",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T16:20:23+03:00",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T16:20:23+03:00",
+      "Fix search filters and tidy database layer"
+    ],
+    [
+      "e0f1e21e82b7619cb3b6a60535dcbad5848f07fa",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T15:57:09+03:00",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T15:57:09+03:00",
+      "Tighten required fields and validation"
+    ],
+    [
+      "1be2613b40987372aeeefde51c53fd9fd67968a0",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T15:51:41+03:00",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T15:51:41+03:00",
+      "Validate request field types"
+    ],
+    [
+      "ca8526aa7b79569266c79407e60bb2d480528172",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-10-17T00:40:36+03:00",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-10-17T00:40:36+03:00",
+      "Add tests and Postman guides"
+    ],
+    [
+      "4a441b989df9d7db47638087335af4494af688da",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-10-17T00:39:51+03:00",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-10-17T00:39:51+03:00",
+      "Merge playbook APIs"
+    ],
+    [
+      "7da78bc4367432df900170fd7321442e4b07a461",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-10-17T00:39:50+03:00",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-10-17T00:39:50+03:00",
+      "Add playbook APIs"
+    ],
+    [
+      "91ec7c50902d965bdf31bcb1dae1c76ff36fce53",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-10-17T00:39:48+03:00",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-10-17T00:39:48+03:00",
+      "Merge notification APIs"
+    ],
+    [
+      "f60b9630abff90c98e7ad598a35d63373206f69b",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-10-17T00:39:47+03:00",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-10-17T00:39:47+03:00",
+      "Add notification APIs"
+    ],
+    [
+      "a7494fbf315eaae819dd356069abbf19c0ea2d26",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T00:39:45+03:00",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T00:39:45+03:00",
+      "Merge vulnerability APIs"
+    ],
+    [
+      "c30f081d88d00900bc7ab4aa07f024cd72c91563",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T00:39:44+03:00",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T00:39:44+03:00",
+      "Add vulnerability APIs"
+    ],
+    [
+      "38fd6fe3a4f609e7cb25114eb701773b8b4452b5",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-10-17T00:39:37+03:00",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-10-17T00:39:37+03:00",
+      "Merge report APIs"
+    ],
+    [
+      "af970d2cd9b5200634052a1a6005d56406e4d7c3",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-10-17T00:39:36+03:00",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-10-17T00:39:36+03:00",
+      "Add report APIs"
+    ],
+    [
+      "4cf21209a461875d06cfb1672c5c71d629ad6d31",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-10-17T00:39:33+03:00",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-10-17T00:39:33+03:00",
+      "Merge audit log APIs"
+    ],
+    [
+      "752133edbd6c8f0d444bd9dfce20d2969cf95814",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-10-17T00:39:32+03:00",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-10-17T00:39:32+03:00",
+      "Add audit log APIs"
+    ],
+    [
+      "86d93dda9a61aae6cc3af8f4f2b61d58d527f703",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T00:39:30+03:00",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T00:39:30+03:00",
+      "Merge threat APIs"
+    ],
+    [
+      "ff89fde061943d4d8fddc6d21c0f12e1b2352c96",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T00:39:29+03:00",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T00:39:29+03:00",
+      "Add threat APIs"
+    ],
+    [
+      "34a7965d4fec76d09fa93cfae4d87748081352fa",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-10-17T00:39:17+03:00",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-10-17T00:39:17+03:00",
+      "Merge incident APIs"
+    ],
+    [
+      "32667b43ad1529c0060653e7f1cd91b379dc60ff",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-10-17T00:39:16+03:00",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-10-17T00:39:16+03:00",
+      "Add incident APIs"
+    ],
+    [
+      "cd1b78f794633808ae7b50eba24b789279224a42",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-10-17T00:39:10+03:00",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-10-17T00:39:10+03:00",
+      "Merge asset APIs"
+    ],
+    [
+      "c87c955413a93b756dfa3420edeea985dd3aa8a7",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-10-17T00:39:09+03:00",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-10-17T00:39:09+03:00",
+      "Add asset APIs"
+    ],
+    [
+      "dfbb1156c05d3aa505d003fe3fc53a6e77bf8ff7",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T00:39:03+03:00",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T00:39:03+03:00",
+      "Merge user APIs"
+    ],
+    [
+      "a495240c5f4091505ce352a3a18592981e570816",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T00:39:02+03:00",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T00:39:02+03:00",
+      "Add user APIs"
+    ],
+    [
+      "e8d0622a4b49c1c7893ce156dc3b6aa20df66159",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T00:38:33+03:00",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-10-17T00:38:33+03:00",
+      "Set up security backend"
+    ]
+  ],
+  "new_commits": [
+    [
+      "e28bf553a0551233f9932245d174fa62585d0518",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-12-02T23:27:16+02:00",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-12-02T23:27:16+02:00",
+      "Add shared service controls"
+    ],
+    [
+      "0708fd993c42b6cdb1525a696ad30dc4fa36d660",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-12-02T23:27:17+02:00",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-12-02T23:27:17+02:00",
+      "Add per-service builds and containers"
+    ],
+    [
+      "a64b0129321a3743df285df95adbf29d8b2852d9",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-12-02T23:27:17+02:00",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-12-02T23:27:17+02:00",
+      "Add incident versions and report recovery"
+    ],
+    [
+      "d5201f5f3540e06e8e1a906fe5e6071d227806b1",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-12-02T23:27:17+02:00",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-12-02T23:27:17+02:00",
+      "Cache threats and save vulnerabilities"
+    ],
+    [
+      "9b8c86322437a0d26d9f5c2a7bbf583a1f205199",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-12-02T23:27:17+02:00",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-12-02T23:27:17+02:00",
+      "Verify configuration and readiness"
+    ],
+    [
+      "b39b5f1ebf7c34a3c1fa7357795a1a23957313d8",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-12-02T23:27:17+02:00",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-12-02T23:27:17+02:00",
+      "Measure service performance"
+    ],
+    [
+      "a6b8335eb536462ac56b5139dea799f3cc8d8664",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-12-02T23:27:17+02:00",
+      "Khaled Kanawati",
+      "ksk20@mail.aub.edu",
+      "2026-12-02T23:27:17+02:00",
+      "Add Sprint II Postman checks"
+    ],
+    [
+      "ef48a4d5ea6b831e1e62406a813ad15ae5c04715",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-12-03T03:03:19+02:00",
+      "Hasan Zuelghina",
+      "225468931+Hasanzg@users.noreply.github.com",
+      "2026-12-03T03:03:19+02:00",
+      "Document deployment and capture steps"
+    ],
+    [
+      "19232772fdfc47a6c05d7ebceeca08f80411aecd",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-12-03T03:03:19+02:00",
+      "Mohamad Zuelghina",
+      "232766627+MZG15@users.noreply.github.com",
+      "2026-12-03T03:03:19+02:00",
+      "Add separate Sprint II report"
+    ]
+  ],
+  "note": "The subsequent report-layout revision is an ordinary new documentation commit; no dates or earlier authors were rewritten."
+}
