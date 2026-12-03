@@ -1,0 +1,9 @@
+python ../../build_support.py reports build
+reports: build complete
+python ../../build_support.py reports test
+................                                                         [100%]
+16 passed in 2.42s
+reports: test complete
+python ../../build_support.py reports package
+reports: build complete
+reports: package complete

@@ -1,0 +1,26 @@
+..............                                                           [100%]
+14 passed in 1.62s
+PyBuilder version 0.13.25
+Build started at 2026-12-02 23:27:06
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building incidents version 2.0.0
+[INFO]  Executing build in c:\users\user\documents\codex\2026-10-16\in\work\sprint2\project\services\incidents
+[INFO]  Going to execute tasks: build, test, package
+incidents: build complete
+incidents: test complete
+incidents: build complete
+incidents: package complete
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: incidents
+             Version: 2.0.0
+      Base directory: c:\users\user\documents\codex\2026-10-16\in\work\sprint2\project\services\incidents
+        Environments: 
+               Tasks: build [1 ms] test [2161 ms] package [7 ms]
+Build finished at 2026-12-02 23:27:09
+Build took 2 seconds (2323 ms)

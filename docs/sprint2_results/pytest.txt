@@ -1,0 +1,29 @@
+........................................................................ [ 47%]
+........................................................................ [ 94%]
+.........                                                                [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.9-final-0 _______________
+
+Name                          Stmts   Miss  Cover
+-------------------------------------------------
+app.py                           69      5    93%
+common.py                       168     13    92%
+db.py                            45      2    96%
+engineering.py                  146     18    88%
+services\__init__.py              0      0   100%
+services\assets.py               48      0   100%
+services\incidents.py            74      4    95%
+services\logs.py                 37      0   100%
+services\notifications.py        50      1    98%
+services\playbooks.py            57      1    98%
+services\recommendations.py      17      1    94%
+services\reports.py              61      2    97%
+services\saved.py                21      0   100%
+services\threats.py              51      0   100%
+services\users.py               102      4    96%
+services\vulnerabilities.py      57      5    91%
+-------------------------------------------------
+TOTAL                          1003     56    94%
+Coverage HTML written to dir artifacts/coverage-html
+Coverage JSON written to file artifacts/coverage.json
+153 passed in 36.87s

@@ -1,0 +1,33 @@
+         25882 function calls (25712 primitive calls) in 0.089 seconds
+
+   Ordered by: cumulative time
+   List reduced from 341 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.089    0.089 profile_services.py:54(workload)
+       20    0.000    0.000    0.089    0.004 testing.py:204(open)
+       20    0.000    0.000    0.086    0.004 test.py:1062(open)
+       20    0.000    0.000    0.086    0.004 test.py:984(run_wsgi_app)
+       20    0.000    0.000    0.084    0.004 test.py:1230(run_wsgi_app)
+       20    0.000    0.000    0.083    0.004 app.py:1529(__call__)
+       20    0.000    0.000    0.083    0.004 app.py:1479(wsgi_app)
+       20    0.000    0.000    0.078    0.004 app.py:904(full_dispatch_request)
+       20    0.000    0.000    0.070    0.004 app.py:879(dispatch_request)
+       20    0.000    0.000    0.070    0.003 common.py:90(wrapped)
+       10    0.000    0.000    0.039    0.004 common.py:122(audit)
+       10    0.000    0.000    0.037    0.004 db.py:131(run)
+       10    0.000    0.000    0.037    0.004 db.py:98(run)
+       10    0.000    0.000    0.037    0.004 test.py:1163(get)
+       10    0.032    0.003    0.032    0.003 {method 'commit' of 'sqlite3.Connection' objects}
+       30    0.000    0.000    0.018    0.001 db.py:123(one)
+       70    0.015    0.000    0.015    0.000 {method 'execute' of 'sqlite3.Connection' objects}
+       10    0.000    0.000    0.012    0.001 assets.py:22(assets)
+       10    0.000    0.000    0.012    0.001 db.py:127(many)
+       10    0.000    0.000    0.011    0.001 db.py:93(many)
+       50    0.000    0.000    0.010    0.000 db.py:107(get_db)
+       20    0.000    0.000    0.009    0.000 db.py:76(__init__)
+       20    0.009    0.000    0.009    0.000 {built-in method _sqlite3.connect}
+       30    0.000    0.000    0.009    0.000 db.py:89(one)
+       20    0.000    0.000    0.008    0.000 app.py:922(finalize_request)
+
+

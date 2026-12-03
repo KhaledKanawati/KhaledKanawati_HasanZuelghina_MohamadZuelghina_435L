@@ -1,0 +1,26 @@
+..............                                                           [100%]
+14 passed in 1.63s
+PyBuilder version 0.13.25
+Build started at 2026-12-02 23:27:12
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building logs version 2.0.0
+[INFO]  Executing build in c:\users\user\documents\codex\2026-10-16\in\work\sprint2\project\services\logs
+[INFO]  Going to execute tasks: build, test, package
+logs: build complete
+logs: test complete
+logs: build complete
+logs: package complete
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: logs
+             Version: 2.0.0
+      Base directory: c:\users\user\documents\codex\2026-10-16\in\work\sprint2\project\services\logs
+        Environments: 
+               Tasks: build [0 ms] test [2155 ms] package [6 ms]
+Build finished at 2026-12-02 23:27:14
+Build took 2 seconds (2288 ms)

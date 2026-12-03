@@ -1,0 +1,33 @@
+         26122 function calls (25952 primitive calls) in 0.085 seconds
+
+   Ordered by: cumulative time
+   List reduced from 344 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.085    0.085 profile_services.py:54(workload)
+       20    0.000    0.000    0.085    0.004 testing.py:204(open)
+       20    0.000    0.000    0.082    0.004 test.py:1062(open)
+       20    0.000    0.000    0.082    0.004 test.py:984(run_wsgi_app)
+       20    0.000    0.000    0.080    0.004 test.py:1230(run_wsgi_app)
+       20    0.000    0.000    0.079    0.004 app.py:1529(__call__)
+       20    0.000    0.000    0.079    0.004 app.py:1479(wsgi_app)
+       20    0.000    0.000    0.075    0.004 app.py:904(full_dispatch_request)
+       20    0.000    0.000    0.068    0.003 app.py:879(dispatch_request)
+       20    0.000    0.000    0.068    0.003 common.py:90(wrapped)
+       10    0.000    0.000    0.038    0.004 common.py:122(audit)
+       10    0.000    0.000    0.038    0.004 db.py:131(run)
+       10    0.000    0.000    0.038    0.004 db.py:98(run)
+       10    0.000    0.000    0.033    0.003 test.py:1163(get)
+       10    0.033    0.003    0.033    0.003 {method 'commit' of 'sqlite3.Connection' objects}
+       20    0.000    0.000    0.017    0.001 db.py:123(one)
+       70    0.015    0.000    0.015    0.000 {method 'execute' of 'sqlite3.Connection' objects}
+       10    0.000    0.000    0.011    0.001 threats.py:35(threats)
+       10    0.000    0.000    0.011    0.001 engineering.py:155(cached_threats)
+       50    0.000    0.000    0.010    0.000 db.py:107(get_db)
+       20    0.000    0.000    0.009    0.000 db.py:76(__init__)
+       10    0.000    0.000    0.009    0.001 threats.py:38(<lambda>)
+       10    0.000    0.000    0.009    0.001 db.py:127(many)
+       20    0.009    0.000    0.009    0.000 {built-in method _sqlite3.connect}
+       10    0.000    0.000    0.009    0.001 db.py:93(many)
+
+

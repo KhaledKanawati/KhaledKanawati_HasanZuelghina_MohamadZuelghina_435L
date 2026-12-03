@@ -1,0 +1,9 @@
+python ../../build_support.py threats build
+threats: build complete
+python ../../build_support.py threats test
+................                                                         [100%]
+16 passed in 2.92s
+threats: test complete
+python ../../build_support.py threats package
+threats: build complete
+threats: package complete

@@ -1,0 +1,9 @@
+python ../../build_support.py notifications build
+notifications: build complete
+python ../../build_support.py notifications test
+...............                                                          [100%]
+15 passed in 3.06s
+notifications: test complete
+python ../../build_support.py notifications package
+notifications: build complete
+notifications: package complete

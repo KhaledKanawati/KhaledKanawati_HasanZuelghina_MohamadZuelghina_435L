@@ -1,0 +1,9 @@
+python ../../build_support.py users build
+users: build complete
+python ../../build_support.py users test
+...............                                                          [100%]
+15 passed in 3.63s
+users: test complete
+python ../../build_support.py users package
+users: build complete
+users: package complete

@@ -1,0 +1,162 @@
+[
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 401,
+    "body": {
+      "message": "Invalid credentials or inactive account",
+      "status": "error"
+    },
+    "retry_after": null
+  },
+  {
+    "status": 429,
+    "body": {
+      "message": "Login rate limit exceeded",
+      "status": "error"
+    },
+    "retry_after": "60"
+  }
+]

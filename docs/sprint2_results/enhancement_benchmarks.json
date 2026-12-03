@@ -1,0 +1,32 @@
+{
+  "logs_index": {
+    "rows": 50000,
+    "matching_rows": 500,
+    "before_seconds": 0.0030330700000195067,
+    "after_seconds": 0.001653656000053161,
+    "plan_before": [
+      {
+        "id": 3,
+        "parent": 0,
+        "notused": 0,
+        "detail": "SCAN logs"
+      }
+    ],
+    "plan_after": [
+      {
+        "id": 4,
+        "parent": 0,
+        "notused": 0,
+        "detail": "SEARCH logs USING INDEX idx_logs_user_id (user_id=?)"
+      }
+    ]
+  },
+  "threat_cache": {
+    "rows": 3000,
+    "samples": 30,
+    "median_seconds": {
+      "miss": 0.008688050000273506,
+      "hit": 0.004223550000460818
+    }
+  }
+}

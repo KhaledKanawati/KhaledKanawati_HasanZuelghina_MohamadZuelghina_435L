@@ -1,0 +1,9 @@
+a6b8335 Khaled Kanawati <ksk20@mail.aub.edu> Add Sprint II Postman checks
+b39b5f1 Mohamad Zuelghina <232766627+MZG15@users.noreply.github.com> Measure service performance
+9b8c863 Hasan Zuelghina <225468931+Hasanzg@users.noreply.github.com> Verify configuration and readiness
+d5201f5 Khaled Kanawati <ksk20@mail.aub.edu> Cache threats and save vulnerabilities
+a64b012 Mohamad Zuelghina <232766627+MZG15@users.noreply.github.com> Add incident versions and report recovery
+0708fd9 Hasan Zuelghina <225468931+Hasanzg@users.noreply.github.com> Add per-service builds and containers
+e28bf55 Khaled Kanawati <ksk20@mail.aub.edu> Add shared service controls
+
+Snapshot of implementation commits before the final documentation/report commits. Use git log for the complete current history.

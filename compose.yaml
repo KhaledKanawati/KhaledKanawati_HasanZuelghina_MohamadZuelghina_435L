@@ -1,4 +1,5 @@
 {
+  "name": "security-sprint2",
   "services": {
     "users": {
       "build": {
@@ -328,7 +329,9 @@
     }
   },
   "volumes": {
-    "security-data": {}
+    "security-data": {
+      "name": "security-sprint2-data"
+    }
   },
   "networks": {
     "security": {}

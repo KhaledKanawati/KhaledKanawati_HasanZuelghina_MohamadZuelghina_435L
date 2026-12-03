@@ -1,0 +1,9 @@
+python ../../build_support.py incidents build
+incidents: build complete
+python ../../build_support.py incidents test
+..............                                                           [100%]
+14 passed in 2.48s
+incidents: test complete
+python ../../build_support.py incidents package
+incidents: build complete
+incidents: package complete

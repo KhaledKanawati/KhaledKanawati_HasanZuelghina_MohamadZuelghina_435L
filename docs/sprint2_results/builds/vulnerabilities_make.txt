@@ -1,0 +1,9 @@
+python ../../build_support.py vulnerabilities build
+vulnerabilities: build complete
+python ../../build_support.py vulnerabilities test
+..............                                                           [100%]
+14 passed in 2.60s
+vulnerabilities: test complete
+python ../../build_support.py vulnerabilities package
+vulnerabilities: build complete
+vulnerabilities: package complete

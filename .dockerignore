@@ -9,3 +9,7 @@ data/*.db*
 **/target
 *.docx
 *.pdf
+**/.pybuilder
+**/__pycache__
+**/*.pyc
+docs/

@@ -1,0 +1,57 @@
+Timer unit: 1e-07 s
+
+Total time: 0.0108678 s
+File: C:\Users\user\Documents\Codex\2026-10-16\in\work\sprint2\project\db.py
+Function: Database.many at line 93
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    93                                               def many(self, sql, args=()):
+    94        10      10407.0   1040.7      9.6          cursor = self._conn.execute(sql, args)
+    95        10      63162.0   6316.2     58.1          rows = cursor if current_app.config.get('OPTIMIZE', True) else cursor.fetchall()
+    96        10      35109.0   3510.9     32.3          return [dict(row) for row in rows]
+
+Total time: 0.0377803 s
+File: C:\Users\user\Documents\Codex\2026-10-16\in\work\sprint2\project\common.py
+Function: audit at line 122
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   122                                           def audit(action, description, severity='Information', service=None, user_id=None):
+   123        10         32.0      3.2      0.0      if user_id is None:
+   124        10        208.0     20.8      0.1          user_id = getattr(g, 'user', {}).get('id')
+   125        10        197.0     19.7      0.1      actor = getattr(g, 'user', None) if current_app.config.get('OPTIMIZE', True) else None
+   126        10         12.0      1.2      0.0      if not actor or actor['id'] != user_id:
+   127        10      10417.0   1041.7      2.8          actor = one('SELECT username FROM users WHERE id=?', (user_id,)) if user_id else None
+   128        20     366885.0  18344.2     97.1      run('INSERT INTO logs(user_id,actor_name,action,description,severity,service) VALUES(?,?,?,?,?,?)',
+   129        10         52.0      5.2      0.0          (user_id, actor['username'] if actor else None, action, description, severity, service or request.path))
+
+Total time: 0.0220665 s
+File: C:\Users\user\Documents\Codex\2026-10-16\in\work\sprint2\project\common.py
+Function: auth.<locals>.deco.<locals>.wrapped at line 90
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    90                                                   @wraps(fn)
+    91                                                   def wrapped(*args, **kwargs):
+    92        10        359.0     35.9      0.2              header = request.headers.get('Authorization', '')
+    93        10         30.0      3.0      0.0              if not header.startswith('Bearer '):
+    94                                                           audit('denied', f'Missing token for {request.method} {request.path}', 'Warning', request.path)
+    95                                                           return api_error(401, 'Bearer token required')
+    96        10          9.0      0.9      0.0              try:
+    97        10       1436.0    143.6      0.7                  signer = current_app.extensions['signer'] if current_app.config.get('OPTIMIZE', True) else URLSafeTimedSerializer(current_app.config['SECRET_KEY'])
+    98        10       6267.0    626.7      2.8                  user_id = signer.loads(header[7:], salt='login', max_age=86400)
+    99                                                       except (BadSignature, SignatureExpired):
+   100                                                           audit('denied', f'Invalid token for {request.method} {request.path}', 'Warning', request.path)
+   101                                                           return api_error(401, 'Invalid or expired token')
+   102        10     101824.0  10182.4     46.1              user = one('SELECT * FROM users WHERE id=?', (user_id,))
+   103        10         62.0      6.2      0.0              if not user or user['status'] != 'Active':
+   104                                                           audit('denied', f'Unavailable account for {request.method} {request.path}', 'Warning', request.path,
+   105                                                                 user['id'] if user else None)
+   106                                                           return api_error(401, 'Account is unavailable')
+   107        10        439.0     43.9      0.2              g.user = user
+   108        10         52.0      5.2      0.0              if roles and user['role'] not in roles:
+   109                                                           audit('denied', f'{request.method} {request.path}', 'Warning', request.path)
+   110                                                           return api_error(403, 'User does not have permission to perform this operation')
+   111        10     110187.0  11018.7     49.9              return fn(*args, **kwargs)
+

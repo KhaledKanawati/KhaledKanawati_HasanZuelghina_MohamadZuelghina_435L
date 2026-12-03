@@ -1,0 +1,9 @@
+python ../../build_support.py assets build
+assets: build complete
+python ../../build_support.py assets test
+...............                                                          [100%]
+15 passed in 2.74s
+assets: test complete
+python ../../build_support.py assets package
+assets: build complete
+assets: package complete

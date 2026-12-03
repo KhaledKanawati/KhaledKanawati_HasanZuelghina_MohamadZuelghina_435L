@@ -1,0 +1,9 @@
+python ../../build_support.py playbooks build
+playbooks: build complete
+python ../../build_support.py playbooks test
+..............                                                           [100%]
+14 passed in 3.15s
+playbooks: test complete
+python ../../build_support.py playbooks package
+playbooks: build complete
+playbooks: package complete

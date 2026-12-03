@@ -1,0 +1,2683 @@
+{
+  "passed": 119,
+  "records": [
+    {
+      "name": "Login admin",
+      "method": "POST",
+      "url": "http://127.0.0.1:5101/Khaled_Kanawati/users/login",
+      "expected": 200,
+      "status": 200,
+      "request": "[credentials omitted]",
+      "response": {
+        "token": "[redacted]",
+        "user": {
+          "created_at": "2026-12-02 21:19:54",
+          "department": "Security",
+          "email": "admin@example.test",
+          "full_name": "Demo Administrator",
+          "id": 1,
+          "last_login": "2026-12-02 21:22:36",
+          "role": "Admin",
+          "status": "Active",
+          "username": "admin"
+        }
+      },
+      "seconds": 0.06915540000045439,
+      "headers": {}
+    },
+    {
+      "name": "Login analyst",
+      "method": "POST",
+      "url": "http://127.0.0.1:5101/Khaled_Kanawati/users/login",
+      "expected": 200,
+      "status": 200,
+      "request": "[credentials omitted]",
+      "response": {
+        "token": "[redacted]",
+        "user": {
+          "created_at": "2026-12-02 21:19:54",
+          "department": "Security",
+          "email": "analyst@example.test",
+          "full_name": "Demo Analyst",
+          "id": 2,
+          "last_login": "2026-12-02 21:22:36",
+          "role": "Analyst",
+          "status": "Active",
+          "username": "analyst"
+        }
+      },
+      "seconds": 0.06513930000073742,
+      "headers": {}
+    },
+    {
+      "name": "Login employee",
+      "method": "POST",
+      "url": "http://127.0.0.1:5101/Khaled_Kanawati/users/login",
+      "expected": 200,
+      "status": 200,
+      "request": "[credentials omitted]",
+      "response": {
+        "token": "[redacted]",
+        "user": {
+          "created_at": "2026-12-02 21:19:54",
+          "department": "Security",
+          "email": "employee@example.test",
+          "full_name": "Demo Employee",
+          "id": 3,
+          "last_login": "2026-12-02 21:22:36",
+          "role": "Employee",
+          "status": "Active",
+          "username": "employee"
+        }
+      },
+      "seconds": 0.06408980000196607,
+      "headers": {}
+    },
+    {
+      "name": "Login auditor",
+      "method": "POST",
+      "url": "http://127.0.0.1:5101/Khaled_Kanawati/users/login",
+      "expected": 200,
+      "status": 200,
+      "request": "[credentials omitted]",
+      "response": {
+        "token": "[redacted]",
+        "user": {
+          "created_at": "2026-12-02 21:19:54",
+          "department": "Security",
+          "email": "auditor@example.test",
+          "full_name": "Demo Auditor",
+          "id": 4,
+          "last_login": "2026-12-02 21:22:36",
+          "role": "Auditor",
+          "status": "Active",
+          "username": "auditor"
+        }
+      },
+      "seconds": 0.06443829999989248,
+      "headers": {}
+    },
+    {
+      "name": "Healthy readiness",
+      "method": "GET",
+      "url": "http://127.0.0.1:5101/health/ready",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "checks": {
+          "database": "ok"
+        },
+        "service": "users",
+        "status": "ok"
+      },
+      "seconds": 0.012891999998828396,
+      "headers": {}
+    },
+    {
+      "name": "Successful read",
+      "method": "GET",
+      "url": "http://127.0.0.1:5101/Khaled_Kanawati/users",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "created_at": "2026-12-02 21:19:54",
+          "department": "Security",
+          "email": "admin@example.test",
+          "full_name": "Demo Administrator",
+          "id": 1,
+          "last_login": "2026-12-02 21:22:36",
+          "role": "Admin",
+          "status": "Active",
+          "username": "admin"
+        },
+        {
+          "created_at": "2026-12-02 21:19:54",
+          "department": "Security",
+          "email": "analyst@example.test",
+          "full_name": "Demo Analyst",
+          "id": 2,
+          "last_login": "2026-12-02 21:22:36",
+          "role": "Analyst",
+          "status": "Active",
+          "username": "analyst"
+        },
+        {
+          "created_at": "2026-12-02 21:19:54",
+          "department": "Security",
+          "email": "employee@example.test",
+          "full_name": "Demo Employee",
+          "id": 3,
+          "last_login": "2026-12-02 21:22:36",
+          "role": "Employee",
+          "status": "Active",
+          "username": "employee"
+        },
+        {
+          "created_at": "2026-12-02 21:19:54",
+          "department": "Security",
+          "email": "auditor@example.test",
+          "full_name": "Demo Auditor",
+          "id": 4,
+          "last_login": "2026-12-02 21:22:36",
+          "role": "Auditor",
+          "status": "Active",
+          "username": "auditor"
+        }
+      ],
+      "seconds": 0.0017129000007116701,
+      "headers": {}
+    },
+    {
+      "name": "400 - missing fields",
+      "method": "POST",
+      "url": "http://127.0.0.1:5101/Khaled_Kanawati/users",
+      "expected": 400,
+      "status": 400,
+      "request": {},
+      "response": {
+        "message": "Missing required fields: full_name, username, email, password, department, role",
+        "status": "error"
+      },
+      "seconds": 0.014254399997298606,
+      "headers": {}
+    },
+    {
+      "name": "401 - no token",
+      "method": "GET",
+      "url": "http://127.0.0.1:5101/Khaled_Kanawati/users",
+      "expected": 401,
+      "status": 401,
+      "request": null,
+      "response": {
+        "message": "Bearer token required",
+        "status": "error"
+      },
+      "seconds": 0.020659599998907652,
+      "headers": {}
+    },
+    {
+      "name": "403 - forbidden",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5101/Khaled_Kanawati/users/1",
+      "expected": 403,
+      "status": 403,
+      "request": null,
+      "response": {
+        "message": "User does not have permission to perform this operation",
+        "status": "error"
+      },
+      "seconds": 0.030552200001693564,
+      "headers": {}
+    },
+    {
+      "name": "404 - missing resource",
+      "method": "GET",
+      "url": "http://127.0.0.1:5101/Khaled_Kanawati/users/missing",
+      "expected": 404,
+      "status": 404,
+      "request": null,
+      "response": {
+        "message": "User not found",
+        "status": "error"
+      },
+      "seconds": 0.001948200002516387,
+      "headers": {}
+    },
+    {
+      "name": "500 - controlled exception",
+      "method": "GET",
+      "url": "http://127.0.0.1:5101/Khaled_Kanawati/users/_demo/failure/500",
+      "expected": 500,
+      "status": 500,
+      "request": null,
+      "response": {
+        "message": "An unexpected server error occurred",
+        "status": "error"
+      },
+      "seconds": 0.02514119999977993,
+      "headers": {}
+    },
+    {
+      "name": "503 - controlled outage",
+      "method": "GET",
+      "url": "http://127.0.0.1:5101/Khaled_Kanawati/users/_demo/failure/503",
+      "expected": 503,
+      "status": 503,
+      "request": null,
+      "response": {
+        "message": "Demonstration dependency is temporarily unavailable",
+        "status": "error"
+      },
+      "seconds": 0.015132700002141064,
+      "headers": {}
+    },
+    {
+      "name": "Healthy readiness",
+      "method": "GET",
+      "url": "http://127.0.0.1:5102/health/ready",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "checks": {
+          "database": "ok"
+        },
+        "service": "assets",
+        "status": "ok"
+      },
+      "seconds": 0.002796100001432933,
+      "headers": {}
+    },
+    {
+      "name": "Successful read",
+      "method": "GET",
+      "url": "http://127.0.0.1:5102/Hasan_Zuelghina/assets",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [],
+      "seconds": 0.0021617999991576653,
+      "headers": {}
+    },
+    {
+      "name": "400 - missing fields",
+      "method": "POST",
+      "url": "http://127.0.0.1:5102/Hasan_Zuelghina/assets",
+      "expected": 400,
+      "status": 400,
+      "request": {},
+      "response": {
+        "message": "Missing required fields: name, type, ip_address, department, owner_id, criticality",
+        "status": "error"
+      },
+      "seconds": 0.0017308999995293561,
+      "headers": {}
+    },
+    {
+      "name": "401 - no token",
+      "method": "GET",
+      "url": "http://127.0.0.1:5102/Hasan_Zuelghina/assets",
+      "expected": 401,
+      "status": 401,
+      "request": null,
+      "response": {
+        "message": "Bearer token required",
+        "status": "error"
+      },
+      "seconds": 0.029617700001836056,
+      "headers": {}
+    },
+    {
+      "name": "403 - forbidden",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5102/Hasan_Zuelghina/assets/1",
+      "expected": 403,
+      "status": 403,
+      "request": null,
+      "response": {
+        "message": "User does not have permission to perform this operation",
+        "status": "error"
+      },
+      "seconds": 0.007089500002621207,
+      "headers": {}
+    },
+    {
+      "name": "404 - missing resource",
+      "method": "GET",
+      "url": "http://127.0.0.1:5102/Hasan_Zuelghina/assets/999999",
+      "expected": 404,
+      "status": 404,
+      "request": null,
+      "response": {
+        "message": "Asset not found",
+        "status": "error"
+      },
+      "seconds": 0.0021954999974695966,
+      "headers": {}
+    },
+    {
+      "name": "500 - controlled exception",
+      "method": "GET",
+      "url": "http://127.0.0.1:5102/Hasan_Zuelghina/assets/_demo/failure/500",
+      "expected": 500,
+      "status": 500,
+      "request": null,
+      "response": {
+        "message": "An unexpected server error occurred",
+        "status": "error"
+      },
+      "seconds": 0.0018005000019911677,
+      "headers": {}
+    },
+    {
+      "name": "503 - controlled outage",
+      "method": "GET",
+      "url": "http://127.0.0.1:5102/Hasan_Zuelghina/assets/_demo/failure/503",
+      "expected": 503,
+      "status": 503,
+      "request": null,
+      "response": {
+        "message": "Demonstration dependency is temporarily unavailable",
+        "status": "error"
+      },
+      "seconds": 0.0014014999978826381,
+      "headers": {}
+    },
+    {
+      "name": "Healthy readiness",
+      "method": "GET",
+      "url": "http://127.0.0.1:5103/health/ready",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "checks": {
+          "database": "ok"
+        },
+        "service": "incidents",
+        "status": "ok"
+      },
+      "seconds": 0.001356200002192054,
+      "headers": {}
+    },
+    {
+      "name": "Successful read",
+      "method": "GET",
+      "url": "http://127.0.0.1:5103/Mohamad_Zuelghina/incidents",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [],
+      "seconds": 0.0013717000001634005,
+      "headers": {}
+    },
+    {
+      "name": "400 - missing fields",
+      "method": "POST",
+      "url": "http://127.0.0.1:5103/Mohamad_Zuelghina/incidents",
+      "expected": 400,
+      "status": 400,
+      "request": {},
+      "response": {
+        "message": "Missing required fields: title, description, category, severity",
+        "status": "error"
+      },
+      "seconds": 0.001573999998072395,
+      "headers": {}
+    },
+    {
+      "name": "401 - no token",
+      "method": "GET",
+      "url": "http://127.0.0.1:5103/Mohamad_Zuelghina/incidents",
+      "expected": 401,
+      "status": 401,
+      "request": null,
+      "response": {
+        "message": "Bearer token required",
+        "status": "error"
+      },
+      "seconds": 0.006038399998942623,
+      "headers": {}
+    },
+    {
+      "name": "403 - forbidden",
+      "method": "PUT",
+      "url": "http://127.0.0.1:5103/Mohamad_Zuelghina/incidents/1/assign",
+      "expected": 403,
+      "status": 403,
+      "request": {
+        "analyst_id": 2
+      },
+      "response": {
+        "message": "User does not have permission to perform this operation",
+        "status": "error"
+      },
+      "seconds": 0.0059612000004563015,
+      "headers": {}
+    },
+    {
+      "name": "404 - missing resource",
+      "method": "GET",
+      "url": "http://127.0.0.1:5103/Mohamad_Zuelghina/incidents/999999",
+      "expected": 404,
+      "status": 404,
+      "request": null,
+      "response": {
+        "message": "Incident not found",
+        "status": "error"
+      },
+      "seconds": 0.027760000000853324,
+      "headers": {}
+    },
+    {
+      "name": "500 - controlled exception",
+      "method": "GET",
+      "url": "http://127.0.0.1:5103/Mohamad_Zuelghina/incidents/_demo/failure/500",
+      "expected": 500,
+      "status": 500,
+      "request": null,
+      "response": {
+        "message": "An unexpected server error occurred",
+        "status": "error"
+      },
+      "seconds": 0.014401699998416007,
+      "headers": {}
+    },
+    {
+      "name": "503 - controlled outage",
+      "method": "GET",
+      "url": "http://127.0.0.1:5103/Mohamad_Zuelghina/incidents/_demo/failure/503",
+      "expected": 503,
+      "status": 503,
+      "request": null,
+      "response": {
+        "message": "Demonstration dependency is temporarily unavailable",
+        "status": "error"
+      },
+      "seconds": 0.0014329000005091075,
+      "headers": {}
+    },
+    {
+      "name": "Healthy readiness",
+      "method": "GET",
+      "url": "http://127.0.0.1:5104/health/ready",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "checks": {
+          "database": "ok"
+        },
+        "service": "threats",
+        "status": "ok"
+      },
+      "seconds": 0.0013025000007473864,
+      "headers": {}
+    },
+    {
+      "name": "Successful read",
+      "method": "GET",
+      "url": "http://127.0.0.1:5104/Khaled_Kanawati/threats",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [],
+      "seconds": 0.0014030000020284206,
+      "headers": {
+        "X-Cache": "MISS"
+      }
+    },
+    {
+      "name": "400 - missing fields",
+      "method": "POST",
+      "url": "http://127.0.0.1:5104/Khaled_Kanawati/threats",
+      "expected": 400,
+      "status": 400,
+      "request": {},
+      "response": {
+        "message": "Missing required fields: type, value, description, severity, source",
+        "status": "error"
+      },
+      "seconds": 0.027012999998987652,
+      "headers": {}
+    },
+    {
+      "name": "401 - no token",
+      "method": "GET",
+      "url": "http://127.0.0.1:5104/Khaled_Kanawati/threats",
+      "expected": 401,
+      "status": 401,
+      "request": null,
+      "response": {
+        "message": "Bearer token required",
+        "status": "error"
+      },
+      "seconds": 0.008114299998851493,
+      "headers": {}
+    },
+    {
+      "name": "403 - forbidden",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5104/Khaled_Kanawati/threats/1",
+      "expected": 403,
+      "status": 403,
+      "request": null,
+      "response": {
+        "message": "User does not have permission to perform this operation",
+        "status": "error"
+      },
+      "seconds": 0.028846699999121483,
+      "headers": {}
+    },
+    {
+      "name": "404 - missing resource",
+      "method": "GET",
+      "url": "http://127.0.0.1:5104/Khaled_Kanawati/threats/999999",
+      "expected": 404,
+      "status": 404,
+      "request": null,
+      "response": {
+        "message": "Threat not found",
+        "status": "error"
+      },
+      "seconds": 0.026286200001777615,
+      "headers": {}
+    },
+    {
+      "name": "500 - controlled exception",
+      "method": "GET",
+      "url": "http://127.0.0.1:5104/Khaled_Kanawati/threats/_demo/failure/500",
+      "expected": 500,
+      "status": 500,
+      "request": null,
+      "response": {
+        "message": "An unexpected server error occurred",
+        "status": "error"
+      },
+      "seconds": 0.0030958999996073544,
+      "headers": {}
+    },
+    {
+      "name": "503 - controlled outage",
+      "method": "GET",
+      "url": "http://127.0.0.1:5104/Khaled_Kanawati/threats/_demo/failure/503",
+      "expected": 503,
+      "status": 503,
+      "request": null,
+      "response": {
+        "message": "Demonstration dependency is temporarily unavailable",
+        "status": "error"
+      },
+      "seconds": 0.0020398999986355193,
+      "headers": {}
+    },
+    {
+      "name": "Healthy readiness",
+      "method": "GET",
+      "url": "http://127.0.0.1:5105/health/ready",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "checks": {
+          "database": "ok"
+        },
+        "service": "logs",
+        "status": "ok"
+      },
+      "seconds": 0.023868799999036128,
+      "headers": {}
+    },
+    {
+      "name": "Successful read",
+      "method": "GET",
+      "url": "http://127.0.0.1:5105/Hasan_Zuelghina/logs",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "action": "denied",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:22:36",
+          "description": "DELETE /Khaled_Kanawati/threats/1",
+          "id": 56,
+          "service": "/Khaled_Kanawati/threats/1",
+          "severity": "Warning",
+          "user_id": 4
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:22:36",
+          "description": "Missing token for GET /Khaled_Kanawati/threats",
+          "id": 55,
+          "service": "/Khaled_Kanawati/threats",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "employee",
+          "created_at": "2026-12-02 21:22:36",
+          "description": "PUT /Mohamad_Zuelghina/incidents/1/assign",
+          "id": 54,
+          "service": "/Mohamad_Zuelghina/incidents/1/assign",
+          "severity": "Warning",
+          "user_id": 3
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:22:36",
+          "description": "Missing token for GET /Mohamad_Zuelghina/incidents",
+          "id": 53,
+          "service": "/Mohamad_Zuelghina/incidents",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:22:36",
+          "description": "DELETE /Hasan_Zuelghina/assets/1",
+          "id": 52,
+          "service": "/Hasan_Zuelghina/assets/1",
+          "severity": "Warning",
+          "user_id": 4
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:22:36",
+          "description": "Missing token for GET /Hasan_Zuelghina/assets",
+          "id": 51,
+          "service": "/Hasan_Zuelghina/assets",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:22:36",
+          "description": "DELETE /Khaled_Kanawati/users/1",
+          "id": 50,
+          "service": "/Khaled_Kanawati/users/1",
+          "severity": "Warning",
+          "user_id": 4
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:22:36",
+          "description": "Missing token for GET /Khaled_Kanawati/users",
+          "id": 49,
+          "service": "/Khaled_Kanawati/users",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "login_success",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:22:36",
+          "description": "Successful login",
+          "id": 48,
+          "service": "users",
+          "severity": "Information",
+          "user_id": 4
+        },
+        {
+          "action": "login_success",
+          "actor_name": "employee",
+          "created_at": "2026-12-02 21:22:36",
+          "description": "Successful login",
+          "id": 47,
+          "service": "users",
+          "severity": "Information",
+          "user_id": 3
+        },
+        {
+          "action": "login_success",
+          "actor_name": "analyst",
+          "created_at": "2026-12-02 21:22:36",
+          "description": "Successful login",
+          "id": 46,
+          "service": "users",
+          "severity": "Information",
+          "user_id": 2
+        },
+        {
+          "action": "login_success",
+          "actor_name": "admin",
+          "created_at": "2026-12-02 21:22:36",
+          "description": "Successful login",
+          "id": 45,
+          "service": "users",
+          "severity": "Information",
+          "user_id": 1
+        },
+        {
+          "action": "denied",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:21:41",
+          "description": "DELETE /Mohamad_Zuelghina/playbooks/1",
+          "id": 44,
+          "service": "/Mohamad_Zuelghina/playbooks/1",
+          "severity": "Warning",
+          "user_id": 4
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:21:41",
+          "description": "Missing token for GET /Mohamad_Zuelghina/playbooks",
+          "id": 43,
+          "service": "/Mohamad_Zuelghina/playbooks",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:21:41",
+          "description": "DELETE /Hasan_Zuelghina/notifications/1",
+          "id": 42,
+          "service": "/Hasan_Zuelghina/notifications/1",
+          "severity": "Warning",
+          "user_id": 4
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:21:41",
+          "description": "Missing token for GET /Hasan_Zuelghina/notifications/search",
+          "id": 41,
+          "service": "/Hasan_Zuelghina/notifications/search",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:21:41",
+          "description": "DELETE /Khaled_Kanawati/vulnerabilities/1",
+          "id": 40,
+          "service": "/Khaled_Kanawati/vulnerabilities/1",
+          "severity": "Warning",
+          "user_id": 4
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:21:41",
+          "description": "Missing token for GET /Khaled_Kanawati/vulnerabilities",
+          "id": 39,
+          "service": "/Khaled_Kanawati/vulnerabilities",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "analyst",
+          "created_at": "2026-12-02 21:21:41",
+          "description": "GET /Mohamad_Zuelghina/reports/summary",
+          "id": 38,
+          "service": "/Mohamad_Zuelghina/reports/summary",
+          "severity": "Warning",
+          "user_id": 2
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:21:41",
+          "description": "Missing token for GET /Mohamad_Zuelghina/reports/summary",
+          "id": 37,
+          "service": "/Mohamad_Zuelghina/reports/summary",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:21:41",
+          "description": "DELETE /Hasan_Zuelghina/logs/1",
+          "id": 36,
+          "service": "/Hasan_Zuelghina/logs/1",
+          "severity": "Warning",
+          "user_id": 4
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:21:41",
+          "description": "Missing token for GET /Hasan_Zuelghina/logs",
+          "id": 35,
+          "service": "/Hasan_Zuelghina/logs",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:21:41",
+          "description": "DELETE /Khaled_Kanawati/threats/1",
+          "id": 34,
+          "service": "/Khaled_Kanawati/threats/1",
+          "severity": "Warning",
+          "user_id": 4
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:21:41",
+          "description": "Missing token for GET /Khaled_Kanawati/threats",
+          "id": 33,
+          "service": "/Khaled_Kanawati/threats",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "employee",
+          "created_at": "2026-12-02 21:21:41",
+          "description": "PUT /Mohamad_Zuelghina/incidents/1/assign",
+          "id": 32,
+          "service": "/Mohamad_Zuelghina/incidents/1/assign",
+          "severity": "Warning",
+          "user_id": 3
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:21:41",
+          "description": "Missing token for GET /Mohamad_Zuelghina/incidents",
+          "id": 31,
+          "service": "/Mohamad_Zuelghina/incidents",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:21:41",
+          "description": "DELETE /Hasan_Zuelghina/assets/1",
+          "id": 30,
+          "service": "/Hasan_Zuelghina/assets/1",
+          "severity": "Warning",
+          "user_id": 4
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:21:41",
+          "description": "Missing token for GET /Hasan_Zuelghina/assets",
+          "id": 29,
+          "service": "/Hasan_Zuelghina/assets",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:21:41",
+          "description": "DELETE /Khaled_Kanawati/users/1",
+          "id": 28,
+          "service": "/Khaled_Kanawati/users/1",
+          "severity": "Warning",
+          "user_id": 4
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:21:41",
+          "description": "Missing token for GET /Khaled_Kanawati/users",
+          "id": 27,
+          "service": "/Khaled_Kanawati/users",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "login_success",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:21:41",
+          "description": "Successful login",
+          "id": 26,
+          "service": "users",
+          "severity": "Information",
+          "user_id": 4
+        },
+        {
+          "action": "login_success",
+          "actor_name": "employee",
+          "created_at": "2026-12-02 21:21:41",
+          "description": "Successful login",
+          "id": 25,
+          "service": "users",
+          "severity": "Information",
+          "user_id": 3
+        },
+        {
+          "action": "login_success",
+          "actor_name": "analyst",
+          "created_at": "2026-12-02 21:21:40",
+          "description": "Successful login",
+          "id": 24,
+          "service": "users",
+          "severity": "Information",
+          "user_id": 2
+        },
+        {
+          "action": "login_success",
+          "actor_name": "admin",
+          "created_at": "2026-12-02 21:21:40",
+          "description": "Successful login",
+          "id": 23,
+          "service": "users",
+          "severity": "Information",
+          "user_id": 1
+        },
+        {
+          "action": "denied",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:20:27",
+          "description": "DELETE /Mohamad_Zuelghina/playbooks/1",
+          "id": 22,
+          "service": "/Mohamad_Zuelghina/playbooks/1",
+          "severity": "Warning",
+          "user_id": 4
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:20:27",
+          "description": "Missing token for GET /Mohamad_Zuelghina/playbooks",
+          "id": 21,
+          "service": "/Mohamad_Zuelghina/playbooks",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:20:27",
+          "description": "DELETE /Hasan_Zuelghina/notifications/1",
+          "id": 20,
+          "service": "/Hasan_Zuelghina/notifications/1",
+          "severity": "Warning",
+          "user_id": 4
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:20:27",
+          "description": "Missing token for GET /Hasan_Zuelghina/notifications/search",
+          "id": 19,
+          "service": "/Hasan_Zuelghina/notifications/search",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:20:27",
+          "description": "DELETE /Khaled_Kanawati/vulnerabilities/1",
+          "id": 18,
+          "service": "/Khaled_Kanawati/vulnerabilities/1",
+          "severity": "Warning",
+          "user_id": 4
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:20:27",
+          "description": "Missing token for GET /Khaled_Kanawati/vulnerabilities",
+          "id": 17,
+          "service": "/Khaled_Kanawati/vulnerabilities",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "analyst",
+          "created_at": "2026-12-02 21:20:27",
+          "description": "GET /Mohamad_Zuelghina/reports/summary",
+          "id": 16,
+          "service": "/Mohamad_Zuelghina/reports/summary",
+          "severity": "Warning",
+          "user_id": 2
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:20:27",
+          "description": "Missing token for GET /Mohamad_Zuelghina/reports/summary",
+          "id": 15,
+          "service": "/Mohamad_Zuelghina/reports/summary",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:20:26",
+          "description": "DELETE /Hasan_Zuelghina/logs/1",
+          "id": 14,
+          "service": "/Hasan_Zuelghina/logs/1",
+          "severity": "Warning",
+          "user_id": 4
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:20:26",
+          "description": "Missing token for GET /Hasan_Zuelghina/logs",
+          "id": 13,
+          "service": "/Hasan_Zuelghina/logs",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:20:26",
+          "description": "DELETE /Khaled_Kanawati/threats/1",
+          "id": 12,
+          "service": "/Khaled_Kanawati/threats/1",
+          "severity": "Warning",
+          "user_id": 4
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:20:26",
+          "description": "Missing token for GET /Khaled_Kanawati/threats",
+          "id": 11,
+          "service": "/Khaled_Kanawati/threats",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "employee",
+          "created_at": "2026-12-02 21:20:26",
+          "description": "PUT /Mohamad_Zuelghina/incidents/1/assign",
+          "id": 10,
+          "service": "/Mohamad_Zuelghina/incidents/1/assign",
+          "severity": "Warning",
+          "user_id": 3
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:20:26",
+          "description": "Missing token for GET /Mohamad_Zuelghina/incidents",
+          "id": 9,
+          "service": "/Mohamad_Zuelghina/incidents",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:20:26",
+          "description": "DELETE /Hasan_Zuelghina/assets/1",
+          "id": 8,
+          "service": "/Hasan_Zuelghina/assets/1",
+          "severity": "Warning",
+          "user_id": 4
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:20:26",
+          "description": "Missing token for GET /Hasan_Zuelghina/assets",
+          "id": 7,
+          "service": "/Hasan_Zuelghina/assets",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "denied",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:20:26",
+          "description": "DELETE /Khaled_Kanawati/users/1",
+          "id": 6,
+          "service": "/Khaled_Kanawati/users/1",
+          "severity": "Warning",
+          "user_id": 4
+        },
+        {
+          "action": "denied",
+          "actor_name": null,
+          "created_at": "2026-12-02 21:20:26",
+          "description": "Missing token for GET /Khaled_Kanawati/users",
+          "id": 5,
+          "service": "/Khaled_Kanawati/users",
+          "severity": "Warning",
+          "user_id": null
+        },
+        {
+          "action": "login_success",
+          "actor_name": "auditor",
+          "created_at": "2026-12-02 21:20:26",
+          "description": "Successful login",
+          "id": 4,
+          "service": "users",
+          "severity": "Information",
+          "user_id": 4
+        },
+        {
+          "action": "login_success",
+          "actor_name": "employee",
+          "created_at": "2026-12-02 21:20:26",
+          "description": "Successful login",
+          "id": 3,
+          "service": "users",
+          "severity": "Information",
+          "user_id": 3
+        },
+        {
+          "action": "login_success",
+          "actor_name": "analyst",
+          "created_at": "2026-12-02 21:20:26",
+          "description": "Successful login",
+          "id": 2,
+          "service": "users",
+          "severity": "Information",
+          "user_id": 2
+        },
+        {
+          "action": "login_success",
+          "actor_name": "admin",
+          "created_at": "2026-12-02 21:20:26",
+          "description": "Successful login",
+          "id": 1,
+          "service": "users",
+          "severity": "Information",
+          "user_id": 1
+        }
+      ],
+      "seconds": 0.00186069999836036,
+      "headers": {}
+    },
+    {
+      "name": "400 - missing fields",
+      "method": "POST",
+      "url": "http://127.0.0.1:5105/Hasan_Zuelghina/logs",
+      "expected": 400,
+      "status": 400,
+      "request": {},
+      "response": {
+        "message": "Missing required fields: user_id, action, description, severity, service",
+        "status": "error"
+      },
+      "seconds": 0.001335799999651499,
+      "headers": {}
+    },
+    {
+      "name": "401 - no token",
+      "method": "GET",
+      "url": "http://127.0.0.1:5105/Hasan_Zuelghina/logs",
+      "expected": 401,
+      "status": 401,
+      "request": null,
+      "response": {
+        "message": "Bearer token required",
+        "status": "error"
+      },
+      "seconds": 0.006179800002428237,
+      "headers": {}
+    },
+    {
+      "name": "403 - forbidden",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5105/Hasan_Zuelghina/logs/1",
+      "expected": 403,
+      "status": 403,
+      "request": null,
+      "response": {
+        "message": "User does not have permission to perform this operation",
+        "status": "error"
+      },
+      "seconds": 0.006213500000740169,
+      "headers": {}
+    },
+    {
+      "name": "404 - missing resource",
+      "method": "GET",
+      "url": "http://127.0.0.1:5105/Hasan_Zuelghina/logs/999999",
+      "expected": 404,
+      "status": 404,
+      "request": null,
+      "response": {
+        "message": "Log not found",
+        "status": "error"
+      },
+      "seconds": 0.0017298000020673499,
+      "headers": {}
+    },
+    {
+      "name": "500 - controlled exception",
+      "method": "GET",
+      "url": "http://127.0.0.1:5105/Hasan_Zuelghina/logs/_demo/failure/500",
+      "expected": 500,
+      "status": 500,
+      "request": null,
+      "response": {
+        "message": "An unexpected server error occurred",
+        "status": "error"
+      },
+      "seconds": 0.0015818000028957613,
+      "headers": {}
+    },
+    {
+      "name": "503 - controlled outage",
+      "method": "GET",
+      "url": "http://127.0.0.1:5105/Hasan_Zuelghina/logs/_demo/failure/503",
+      "expected": 503,
+      "status": 503,
+      "request": null,
+      "response": {
+        "message": "Demonstration dependency is temporarily unavailable",
+        "status": "error"
+      },
+      "seconds": 0.0012089999981981236,
+      "headers": {}
+    },
+    {
+      "name": "Healthy readiness",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/health/ready",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "checks": {
+          "assets": "ok",
+          "database": "ok",
+          "incidents": "ok",
+          "logs": "ok",
+          "threats": "ok",
+          "users": "ok",
+          "vulnerabilities": "ok"
+        },
+        "service": "reports",
+        "status": "ok"
+      },
+      "seconds": 0.006093899999541463,
+      "headers": {}
+    },
+    {
+      "name": "Successful read",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/Mohamad_Zuelghina/reports/summary",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "assets": 0,
+        "critical_threats": 0,
+        "open_incidents": 0,
+        "recent_activity": [
+          {
+            "action": "denied",
+            "actor_name": "auditor",
+            "created_at": "2026-12-02 21:22:37",
+            "description": "DELETE /Hasan_Zuelghina/logs/1",
+            "id": 58,
+            "service": "/Hasan_Zuelghina/logs/1",
+            "severity": "Warning",
+            "user_id": 4
+          },
+          {
+            "action": "denied",
+            "actor_name": null,
+            "created_at": "2026-12-02 21:22:37",
+            "description": "Missing token for GET /Hasan_Zuelghina/logs",
+            "id": 57,
+            "service": "/Hasan_Zuelghina/logs",
+            "severity": "Warning",
+            "user_id": null
+          },
+          {
+            "action": "denied",
+            "actor_name": "auditor",
+            "created_at": "2026-12-02 21:22:36",
+            "description": "DELETE /Khaled_Kanawati/threats/1",
+            "id": 56,
+            "service": "/Khaled_Kanawati/threats/1",
+            "severity": "Warning",
+            "user_id": 4
+          },
+          {
+            "action": "denied",
+            "actor_name": null,
+            "created_at": "2026-12-02 21:22:36",
+            "description": "Missing token for GET /Khaled_Kanawati/threats",
+            "id": 55,
+            "service": "/Khaled_Kanawati/threats",
+            "severity": "Warning",
+            "user_id": null
+          },
+          {
+            "action": "denied",
+            "actor_name": "employee",
+            "created_at": "2026-12-02 21:22:36",
+            "description": "PUT /Mohamad_Zuelghina/incidents/1/assign",
+            "id": 54,
+            "service": "/Mohamad_Zuelghina/incidents/1/assign",
+            "severity": "Warning",
+            "user_id": 3
+          }
+        ],
+        "users": 4,
+        "vulnerabilities": 0
+      },
+      "seconds": 0.008278499997686595,
+      "headers": {}
+    },
+    {
+      "name": "400 - invalid input",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/Mohamad_Zuelghina/reports/incidents?severity=Unknown",
+      "expected": 400,
+      "status": 400,
+      "request": null,
+      "response": {
+        "message": "severity must be one of: Low, Medium, High, Critical",
+        "status": "error"
+      },
+      "seconds": 0.0015043999992485624,
+      "headers": {}
+    },
+    {
+      "name": "401 - no token",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/Mohamad_Zuelghina/reports/summary",
+      "expected": 401,
+      "status": 401,
+      "request": null,
+      "response": {
+        "message": "Bearer token required",
+        "status": "error"
+      },
+      "seconds": 0.006194800000230316,
+      "headers": {}
+    },
+    {
+      "name": "403 - forbidden",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/Mohamad_Zuelghina/reports/summary",
+      "expected": 403,
+      "status": 403,
+      "request": null,
+      "response": {
+        "message": "User does not have permission to perform this operation",
+        "status": "error"
+      },
+      "seconds": 0.006027100000210339,
+      "headers": {}
+    },
+    {
+      "name": "404 - missing resource",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/Mohamad_Zuelghina/reports/missing",
+      "expected": 404,
+      "status": 404,
+      "request": null,
+      "response": {
+        "message": "The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+        "status": "error"
+      },
+      "seconds": 0.0012158999998064246,
+      "headers": {}
+    },
+    {
+      "name": "500 - controlled exception",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/Mohamad_Zuelghina/reports/_demo/failure/500",
+      "expected": 500,
+      "status": 500,
+      "request": null,
+      "response": {
+        "message": "An unexpected server error occurred",
+        "status": "error"
+      },
+      "seconds": 0.0013514999991457444,
+      "headers": {}
+    },
+    {
+      "name": "503 - controlled outage",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/Mohamad_Zuelghina/reports/_demo/failure/503",
+      "expected": 503,
+      "status": 503,
+      "request": null,
+      "response": {
+        "message": "Demonstration dependency is temporarily unavailable",
+        "status": "error"
+      },
+      "seconds": 0.02648359999875538,
+      "headers": {}
+    },
+    {
+      "name": "Healthy readiness",
+      "method": "GET",
+      "url": "http://127.0.0.1:5107/health/ready",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "checks": {
+          "database": "ok"
+        },
+        "service": "vulnerabilities",
+        "status": "ok"
+      },
+      "seconds": 0.0023259000008692965,
+      "headers": {}
+    },
+    {
+      "name": "Successful read",
+      "method": "GET",
+      "url": "http://127.0.0.1:5107/Khaled_Kanawati/vulnerabilities",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [],
+      "seconds": 0.0021218000001681503,
+      "headers": {}
+    },
+    {
+      "name": "400 - missing fields",
+      "method": "POST",
+      "url": "http://127.0.0.1:5107/Khaled_Kanawati/vulnerabilities",
+      "expected": 400,
+      "status": 400,
+      "request": {},
+      "response": {
+        "message": "Missing required fields: title, description, cve, cvss, severity, asset_id, source",
+        "status": "error"
+      },
+      "seconds": 0.026197499999398133,
+      "headers": {}
+    },
+    {
+      "name": "401 - no token",
+      "method": "GET",
+      "url": "http://127.0.0.1:5107/Khaled_Kanawati/vulnerabilities",
+      "expected": 401,
+      "status": 401,
+      "request": null,
+      "response": {
+        "message": "Bearer token required",
+        "status": "error"
+      },
+      "seconds": 0.006710599998768885,
+      "headers": {}
+    },
+    {
+      "name": "403 - forbidden",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5107/Khaled_Kanawati/vulnerabilities/1",
+      "expected": 403,
+      "status": 403,
+      "request": null,
+      "response": {
+        "message": "User does not have permission to perform this operation",
+        "status": "error"
+      },
+      "seconds": 0.006487899998319335,
+      "headers": {}
+    },
+    {
+      "name": "404 - missing resource",
+      "method": "GET",
+      "url": "http://127.0.0.1:5107/Khaled_Kanawati/vulnerabilities/999999",
+      "expected": 404,
+      "status": 404,
+      "request": null,
+      "response": {
+        "message": "Vulnerabilitie not found",
+        "status": "error"
+      },
+      "seconds": 0.0021268999989842996,
+      "headers": {}
+    },
+    {
+      "name": "500 - controlled exception",
+      "method": "GET",
+      "url": "http://127.0.0.1:5107/Khaled_Kanawati/vulnerabilities/_demo/failure/500",
+      "expected": 500,
+      "status": 500,
+      "request": null,
+      "response": {
+        "message": "An unexpected server error occurred",
+        "status": "error"
+      },
+      "seconds": 0.0014655000013590325,
+      "headers": {}
+    },
+    {
+      "name": "503 - controlled outage",
+      "method": "GET",
+      "url": "http://127.0.0.1:5107/Khaled_Kanawati/vulnerabilities/_demo/failure/503",
+      "expected": 503,
+      "status": 503,
+      "request": null,
+      "response": {
+        "message": "Demonstration dependency is temporarily unavailable",
+        "status": "error"
+      },
+      "seconds": 0.0013903999970352743,
+      "headers": {}
+    },
+    {
+      "name": "Healthy readiness",
+      "method": "GET",
+      "url": "http://127.0.0.1:5108/health/ready",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "checks": {
+          "database": "ok"
+        },
+        "service": "notifications",
+        "status": "ok"
+      },
+      "seconds": 0.0011712000014085788,
+      "headers": {}
+    },
+    {
+      "name": "Successful read",
+      "method": "GET",
+      "url": "http://127.0.0.1:5108/Hasan_Zuelghina/notifications/search",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [],
+      "seconds": 0.0014656000021204818,
+      "headers": {}
+    },
+    {
+      "name": "400 - missing fields",
+      "method": "POST",
+      "url": "http://127.0.0.1:5108/Hasan_Zuelghina/notifications",
+      "expected": 400,
+      "status": 400,
+      "request": {},
+      "response": {
+        "message": "Missing required fields: user_id, title, message, type, severity",
+        "status": "error"
+      },
+      "seconds": 0.0014502000012726057,
+      "headers": {}
+    },
+    {
+      "name": "401 - no token",
+      "method": "GET",
+      "url": "http://127.0.0.1:5108/Hasan_Zuelghina/notifications/search",
+      "expected": 401,
+      "status": 401,
+      "request": null,
+      "response": {
+        "message": "Bearer token required",
+        "status": "error"
+      },
+      "seconds": 0.005876399998669513,
+      "headers": {}
+    },
+    {
+      "name": "403 - forbidden",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5108/Hasan_Zuelghina/notifications/1",
+      "expected": 403,
+      "status": 403,
+      "request": null,
+      "response": {
+        "message": "User does not have permission to perform this operation",
+        "status": "error"
+      },
+      "seconds": 0.021346300000004703,
+      "headers": {}
+    },
+    {
+      "name": "404 - missing resource",
+      "method": "GET",
+      "url": "http://127.0.0.1:5108/Hasan_Zuelghina/notifications/999999",
+      "expected": 404,
+      "status": 404,
+      "request": null,
+      "response": {
+        "message": "Notification not found",
+        "status": "error"
+      },
+      "seconds": 0.027880699999514036,
+      "headers": {}
+    },
+    {
+      "name": "500 - controlled exception",
+      "method": "GET",
+      "url": "http://127.0.0.1:5108/Hasan_Zuelghina/notifications/_demo/failure/500",
+      "expected": 500,
+      "status": 500,
+      "request": null,
+      "response": {
+        "message": "An unexpected server error occurred",
+        "status": "error"
+      },
+      "seconds": 0.015215499999612803,
+      "headers": {}
+    },
+    {
+      "name": "503 - controlled outage",
+      "method": "GET",
+      "url": "http://127.0.0.1:5108/Hasan_Zuelghina/notifications/_demo/failure/503",
+      "expected": 503,
+      "status": 503,
+      "request": null,
+      "response": {
+        "message": "Demonstration dependency is temporarily unavailable",
+        "status": "error"
+      },
+      "seconds": 0.015147699999943143,
+      "headers": {}
+    },
+    {
+      "name": "Healthy readiness",
+      "method": "GET",
+      "url": "http://127.0.0.1:5109/health/ready",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "checks": {
+          "database": "ok"
+        },
+        "service": "playbooks",
+        "status": "ok"
+      },
+      "seconds": 0.0015296999990823679,
+      "headers": {}
+    },
+    {
+      "name": "Successful read",
+      "method": "GET",
+      "url": "http://127.0.0.1:5109/Mohamad_Zuelghina/playbooks",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [],
+      "seconds": 0.0014956999984860886,
+      "headers": {}
+    },
+    {
+      "name": "400 - missing fields",
+      "method": "POST",
+      "url": "http://127.0.0.1:5109/Mohamad_Zuelghina/playbooks",
+      "expected": 400,
+      "status": 400,
+      "request": {},
+      "response": {
+        "message": "Missing required fields: name, description, category, severity",
+        "status": "error"
+      },
+      "seconds": 0.011909000000741798,
+      "headers": {}
+    },
+    {
+      "name": "401 - no token",
+      "method": "GET",
+      "url": "http://127.0.0.1:5109/Mohamad_Zuelghina/playbooks",
+      "expected": 401,
+      "status": 401,
+      "request": null,
+      "response": {
+        "message": "Bearer token required",
+        "status": "error"
+      },
+      "seconds": 0.007955600001878338,
+      "headers": {}
+    },
+    {
+      "name": "403 - forbidden",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5109/Mohamad_Zuelghina/playbooks/1",
+      "expected": 403,
+      "status": 403,
+      "request": null,
+      "response": {
+        "message": "User does not have permission to perform this operation",
+        "status": "error"
+      },
+      "seconds": 0.027312000001984416,
+      "headers": {}
+    },
+    {
+      "name": "404 - missing resource",
+      "method": "GET",
+      "url": "http://127.0.0.1:5109/Mohamad_Zuelghina/playbooks/999999",
+      "expected": 404,
+      "status": 404,
+      "request": null,
+      "response": {
+        "message": "Playbook not found",
+        "status": "error"
+      },
+      "seconds": 0.026623399997333763,
+      "headers": {}
+    },
+    {
+      "name": "500 - controlled exception",
+      "method": "GET",
+      "url": "http://127.0.0.1:5109/Mohamad_Zuelghina/playbooks/_demo/failure/500",
+      "expected": 500,
+      "status": 500,
+      "request": null,
+      "response": {
+        "message": "An unexpected server error occurred",
+        "status": "error"
+      },
+      "seconds": 0.0165735999980825,
+      "headers": {}
+    },
+    {
+      "name": "503 - controlled outage",
+      "method": "GET",
+      "url": "http://127.0.0.1:5109/Mohamad_Zuelghina/playbooks/_demo/failure/503",
+      "expected": 503,
+      "status": 503,
+      "request": null,
+      "response": {
+        "message": "Demonstration dependency is temporarily unavailable",
+        "status": "error"
+      },
+      "seconds": 0.002944200001365971,
+      "headers": {}
+    },
+    {
+      "name": "Threat cache MISS or HIT",
+      "method": "GET",
+      "url": "http://127.0.0.1:5104/Khaled_Kanawati/threats",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [],
+      "seconds": 0.0019010999967576936,
+      "headers": {
+        "X-Cache": "HIT"
+      }
+    },
+    {
+      "name": "Threat cache repeated HIT",
+      "method": "GET",
+      "url": "http://127.0.0.1:5104/Khaled_Kanawati/threats",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [],
+      "seconds": 0.0014958000028855167,
+      "headers": {
+        "X-Cache": "HIT"
+      }
+    },
+    {
+      "name": "Saved vulnerabilities for current analyst",
+      "method": "GET",
+      "url": "http://127.0.0.1:5107/Khaled_Kanawati/vulnerabilities/saved",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [],
+      "seconds": 0.0014167999979690649,
+      "headers": {}
+    },
+    {
+      "name": "Incident original version",
+      "method": "GET",
+      "url": "http://127.0.0.1:5103/Mohamad_Zuelghina/incidents",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [],
+      "seconds": 0.021522700000787154,
+      "headers": {}
+    },
+    {
+      "name": "Incident version 2",
+      "method": "GET",
+      "url": "http://127.0.0.1:5103/v2/Mohamad_Zuelghina/incidents",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "items": [],
+        "version": 2
+      },
+      "seconds": 0.015763899999001296,
+      "headers": {}
+    },
+    {
+      "name": "Create demo asset",
+      "method": "POST",
+      "url": "http://127.0.0.1:5102/Hasan_Zuelghina/assets",
+      "expected": 201,
+      "status": 201,
+      "request": {
+        "name": "sprint2-d91e6336",
+        "type": "Server",
+        "ip_address": "192.0.2.10",
+        "owner_id": 1,
+        "department": "IT",
+        "criticality": "High"
+      },
+      "response": {
+        "criticality": "High",
+        "department": "IT",
+        "id": 1,
+        "ip_address": "192.0.2.10",
+        "location": null,
+        "name": "sprint2-d91e6336",
+        "operating_system": null,
+        "owner_id": 1,
+        "status": "Active",
+        "type": "Server"
+      },
+      "seconds": 0.022592400000576163,
+      "headers": {}
+    },
+    {
+      "name": "Create uncached threat",
+      "method": "POST",
+      "url": "http://127.0.0.1:5104/Khaled_Kanawati/threats",
+      "expected": 201,
+      "status": 201,
+      "request": {
+        "type": "Domain",
+        "value": "d91e6336.test",
+        "description": "Cache example",
+        "severity": "Low",
+        "source": "Local demo"
+      },
+      "response": {
+        "created_at": "2026-12-02 21:22:37",
+        "description": "Cache example",
+        "id": 1,
+        "severity": "Low",
+        "source": "Local demo",
+        "type": "Domain",
+        "value": "d91e6336.test"
+      },
+      "seconds": 0.012007200002699392,
+      "headers": {}
+    },
+    {
+      "name": "Cache miss",
+      "method": "GET",
+      "url": "http://127.0.0.1:5104/Khaled_Kanawati/threats",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "created_at": "2026-12-02 21:22:37",
+          "description": "Cache example",
+          "id": 1,
+          "severity": "Low",
+          "source": "Local demo",
+          "type": "Domain",
+          "value": "d91e6336.test"
+        }
+      ],
+      "seconds": 0.02440529999876162,
+      "headers": {
+        "X-Cache": "MISS"
+      }
+    },
+    {
+      "name": "Cache hit",
+      "method": "GET",
+      "url": "http://127.0.0.1:5104/Khaled_Kanawati/threats",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "created_at": "2026-12-02 21:22:37",
+          "description": "Cache example",
+          "id": 1,
+          "severity": "Low",
+          "source": "Local demo",
+          "type": "Domain",
+          "value": "d91e6336.test"
+        }
+      ],
+      "seconds": 0.0021430999986478128,
+      "headers": {
+        "X-Cache": "HIT"
+      }
+    },
+    {
+      "name": "Update invalidates cache",
+      "method": "PUT",
+      "url": "http://127.0.0.1:5104/Khaled_Kanawati/threats/1",
+      "expected": 200,
+      "status": 200,
+      "request": {
+        "severity": "High"
+      },
+      "response": {
+        "created_at": "2026-12-02 21:22:37",
+        "description": "Cache example",
+        "id": 1,
+        "severity": "High",
+        "source": "Local demo",
+        "type": "Domain",
+        "value": "d91e6336.test"
+      },
+      "seconds": 0.011619500000961125,
+      "headers": {}
+    },
+    {
+      "name": "Fresh read after update",
+      "method": "GET",
+      "url": "http://127.0.0.1:5104/Khaled_Kanawati/threats",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "created_at": "2026-12-02 21:22:37",
+          "description": "Cache example",
+          "id": 1,
+          "severity": "High",
+          "source": "Local demo",
+          "type": "Domain",
+          "value": "d91e6336.test"
+        }
+      ],
+      "seconds": 0.001906800000142539,
+      "headers": {
+        "X-Cache": "MISS"
+      }
+    },
+    {
+      "name": "Delete invalidates cache",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5104/Khaled_Kanawati/threats/1",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "message": "Threat deleted"
+      },
+      "seconds": 0.01068200000008801,
+      "headers": {}
+    },
+    {
+      "name": "Read after deletion",
+      "method": "GET",
+      "url": "http://127.0.0.1:5104/Khaled_Kanawati/threats",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [],
+      "seconds": 0.001588799997989554,
+      "headers": {
+        "X-Cache": "MISS"
+      }
+    },
+    {
+      "name": "Create saved vulnerability",
+      "method": "POST",
+      "url": "http://127.0.0.1:5107/Khaled_Kanawati/vulnerabilities",
+      "expected": 201,
+      "status": 201,
+      "request": {
+        "title": "Review patch",
+        "description": "Demo only",
+        "cve": "CVE-2026-1234",
+        "cvss": 8.0,
+        "severity": "High",
+        "asset_id": 1,
+        "source": "Local demo"
+      },
+      "response": {
+        "asset_id": 1,
+        "created_at": "2026-12-02 21:22:37",
+        "cve": "CVE-2026-1234",
+        "cvss": 8.0,
+        "description": "Demo only",
+        "id": 1,
+        "resolved_at": null,
+        "severity": "High",
+        "source": "Local demo",
+        "status": "Open",
+        "title": "Review patch"
+      },
+      "seconds": 0.027619700002105674,
+      "headers": {}
+    },
+    {
+      "name": "Analyst saves item",
+      "method": "POST",
+      "url": "http://127.0.0.1:5107/Khaled_Kanawati/vulnerabilities/saved/1",
+      "expected": 201,
+      "status": 201,
+      "request": null,
+      "response": {
+        "user_id": 2,
+        "vulnerability_id": 1
+      },
+      "seconds": 0.006461799999669893,
+      "headers": {}
+    },
+    {
+      "name": "Analyst sees own saved item",
+      "method": "GET",
+      "url": "http://127.0.0.1:5107/Khaled_Kanawati/vulnerabilities/saved",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "asset_id": 1,
+          "created_at": "2026-12-02 21:22:37",
+          "cve": "CVE-2026-1234",
+          "cvss": 8.0,
+          "description": "Demo only",
+          "id": 1,
+          "resolved_at": null,
+          "severity": "High",
+          "source": "Local demo",
+          "status": "Open",
+          "title": "Review patch"
+        }
+      ],
+      "seconds": 0.013851700001396239,
+      "headers": {}
+    },
+    {
+      "name": "Admin saved items are separate",
+      "method": "GET",
+      "url": "http://127.0.0.1:5107/Khaled_Kanawati/vulnerabilities/saved",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [],
+      "seconds": 0.001589100000273902,
+      "headers": {}
+    },
+    {
+      "name": "Employee may not save",
+      "method": "POST",
+      "url": "http://127.0.0.1:5107/Khaled_Kanawati/vulnerabilities/saved/1",
+      "expected": 403,
+      "status": 403,
+      "request": null,
+      "response": {
+        "message": "User does not have permission to perform this operation",
+        "status": "error"
+      },
+      "seconds": 0.01945250000062515,
+      "headers": {}
+    },
+    {
+      "name": "Analyst removes saved item",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5107/Khaled_Kanawati/vulnerabilities/saved/1",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "message": "Saved item removed"
+      },
+      "seconds": 0.006466000002546934,
+      "headers": {}
+    },
+    {
+      "name": "Create incident for recommendation",
+      "method": "POST",
+      "url": "http://127.0.0.1:5103/Mohamad_Zuelghina/incidents",
+      "expected": 201,
+      "status": 201,
+      "request": {
+        "title": "Suspicious mail",
+        "description": "Demo",
+        "category": "Email-d91e6336",
+        "severity": "High"
+      },
+      "response": {
+        "analyst_id": null,
+        "asset_id": null,
+        "category": "Email-d91e6336",
+        "created_at": "2026-12-02 21:22:37",
+        "description": "Demo",
+        "id": 1,
+        "reporter_id": 3,
+        "resolved_at": null,
+        "severity": "High",
+        "status": "Open",
+        "title": "Suspicious mail"
+      },
+      "seconds": 0.029185399998823414,
+      "headers": {}
+    },
+    {
+      "name": "Assign analyst",
+      "method": "PUT",
+      "url": "http://127.0.0.1:5103/Mohamad_Zuelghina/incidents/1/assign",
+      "expected": 200,
+      "status": 200,
+      "request": {
+        "analyst_id": 2
+      },
+      "response": {
+        "analyst_id": 2,
+        "asset_id": null,
+        "category": "Email-d91e6336",
+        "created_at": "2026-12-02 21:22:37",
+        "description": "Demo",
+        "id": 1,
+        "notes": [],
+        "reporter_id": 3,
+        "resolved_at": null,
+        "severity": "High",
+        "status": "Open",
+        "title": "Suspicious mail"
+      },
+      "seconds": 0.022511700000904966,
+      "headers": {}
+    },
+    {
+      "name": "Create Low playbook",
+      "method": "POST",
+      "url": "http://127.0.0.1:5109/Mohamad_Zuelghina/playbooks",
+      "expected": 201,
+      "status": 201,
+      "request": {
+        "name": "Low mail review",
+        "description": "Inspect messages",
+        "category": "Email-d91e6336",
+        "severity": "Low"
+      },
+      "response": {
+        "category": "Email-d91e6336",
+        "created_at": "2026-12-02 21:22:37",
+        "created_by": 1,
+        "description": "Inspect messages",
+        "id": 1,
+        "name": "Low mail review",
+        "severity": "Low"
+      },
+      "seconds": 0.023006299998087343,
+      "headers": {}
+    },
+    {
+      "name": "Create High playbook",
+      "method": "POST",
+      "url": "http://127.0.0.1:5109/Mohamad_Zuelghina/playbooks",
+      "expected": 201,
+      "status": 201,
+      "request": {
+        "name": "High mail review",
+        "description": "Inspect messages",
+        "category": "Email-d91e6336",
+        "severity": "High"
+      },
+      "response": {
+        "category": "Email-d91e6336",
+        "created_at": "2026-12-02 21:22:37",
+        "created_by": 1,
+        "description": "Inspect messages",
+        "id": 2,
+        "name": "High mail review",
+        "severity": "High"
+      },
+      "seconds": 0.03227179999885266,
+      "headers": {}
+    },
+    {
+      "name": "Ranked recommendations",
+      "method": "GET",
+      "url": "http://127.0.0.1:5109/Mohamad_Zuelghina/playbooks/recommendations/1",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "incident_id": 1,
+        "recommendations": [
+          {
+            "category": "Email-d91e6336",
+            "id": 2,
+            "name": "High mail review",
+            "reason": "Category matches; severity matches",
+            "score": 3,
+            "severity": "High"
+          },
+          {
+            "category": "Email-d91e6336",
+            "id": 1,
+            "name": "Low mail review",
+            "reason": "Category matches",
+            "score": 2,
+            "severity": "Low"
+          }
+        ],
+        "rule": "category=2; matching severity=1; ties by id"
+      },
+      "seconds": 0.0023694000010436866,
+      "headers": {}
+    },
+    {
+      "name": "Recommendations deny employee",
+      "method": "GET",
+      "url": "http://127.0.0.1:5109/Mohamad_Zuelghina/playbooks/recommendations/1",
+      "expected": 403,
+      "status": 403,
+      "request": null,
+      "response": {
+        "message": "User does not have permission to perform this operation",
+        "status": "error"
+      },
+      "seconds": 0.006247299999813549,
+      "headers": {}
+    },
+    {
+      "name": "Original incidents",
+      "method": "GET",
+      "url": "http://127.0.0.1:5103/Mohamad_Zuelghina/incidents",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "analyst_id": 2,
+          "asset_id": null,
+          "category": "Email-d91e6336",
+          "created_at": "2026-12-02 21:22:37",
+          "description": "Demo",
+          "id": 1,
+          "reporter_id": 3,
+          "resolved_at": null,
+          "severity": "High",
+          "status": "Open",
+          "title": "Suspicious mail"
+        }
+      ],
+      "seconds": 0.002383800001553027,
+      "headers": {}
+    },
+    {
+      "name": "Version 2 envelope",
+      "method": "GET",
+      "url": "http://127.0.0.1:5103/v2/Mohamad_Zuelghina/incidents",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "items": [
+          {
+            "analyst_id": 2,
+            "asset_id": null,
+            "category": "Email-d91e6336",
+            "created_at": "2026-12-02 21:22:37",
+            "description": "Demo",
+            "id": 1,
+            "reporter_id": 3,
+            "resolved_at": null,
+            "severity": "High",
+            "status": "Open",
+            "title": "Suspicious mail"
+          }
+        ],
+        "version": 2
+      },
+      "seconds": 0.0016087999974843115,
+      "headers": {}
+    },
+    {
+      "name": "Healthy dependency call",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/Mohamad_Zuelghina/reports/incidents",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "by_severity": {
+          "High": 1
+        },
+        "by_status": {
+          "Open": 1
+        },
+        "total": 1
+      },
+      "seconds": 0.002722199998970609,
+      "headers": {}
+    },
+    {
+      "name": "Closed circuit",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/Mohamad_Zuelghina/reports/dependencies",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "assets": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "incidents": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "logs": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "threats": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "users": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "vulnerabilities": {
+          "failures": 0,
+          "state": "closed"
+        }
+      },
+      "seconds": 0.0014329000005091075,
+      "headers": {}
+    },
+    {
+      "name": "Readiness detects dependency outage",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/health/ready",
+      "expected": 503,
+      "status": 503,
+      "request": null,
+      "response": {
+        "checks": {
+          "assets": "ok",
+          "database": "ok",
+          "incidents": "unavailable",
+          "logs": "ok",
+          "threats": "ok",
+          "users": "ok",
+          "vulnerabilities": "ok"
+        },
+        "service": "reports",
+        "status": "unavailable"
+      },
+      "seconds": 3.577914299999975,
+      "headers": {}
+    },
+    {
+      "name": "Liveness remains healthy",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/health/live",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "service": "reports",
+        "status": "ok"
+      },
+      "seconds": 0.0015840999985812232,
+      "headers": {}
+    },
+    {
+      "name": "Dependency failure",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/Mohamad_Zuelghina/reports/incidents",
+      "expected": 503,
+      "status": 503,
+      "request": null,
+      "response": {
+        "message": "Required service is unavailable",
+        "status": "error"
+      },
+      "seconds": 3.1244601999969746,
+      "headers": {}
+    },
+    {
+      "name": "Dependency failure",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/Mohamad_Zuelghina/reports/incidents",
+      "expected": 503,
+      "status": 503,
+      "request": null,
+      "response": {
+        "message": "Required service is unavailable",
+        "status": "error"
+      },
+      "seconds": 3.119708399997762,
+      "headers": {}
+    },
+    {
+      "name": "Dependency failure",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/Mohamad_Zuelghina/reports/incidents",
+      "expected": 503,
+      "status": 503,
+      "request": null,
+      "response": {
+        "message": "Required service is unavailable",
+        "status": "error"
+      },
+      "seconds": 3.133601399997133,
+      "headers": {}
+    },
+    {
+      "name": "Open circuit",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/Mohamad_Zuelghina/reports/dependencies",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "assets": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "incidents": {
+          "failures": 3,
+          "state": "open"
+        },
+        "logs": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "threats": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "users": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "vulnerabilities": {
+          "failures": 0,
+          "state": "closed"
+        }
+      },
+      "seconds": 0.0023543000024801586,
+      "headers": {}
+    },
+    {
+      "name": "Open circuit fails fast",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/Mohamad_Zuelghina/reports/incidents",
+      "expected": 503,
+      "status": 503,
+      "request": null,
+      "response": {
+        "message": "Dependency circuit is open; retry later",
+        "status": "error"
+      },
+      "seconds": 0.0019820000015897676,
+      "headers": {}
+    },
+    {
+      "name": "Half-open probe allowed",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/Mohamad_Zuelghina/reports/dependencies",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "assets": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "incidents": {
+          "failures": 3,
+          "state": "half-open"
+        },
+        "logs": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "threats": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "users": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "vulnerabilities": {
+          "failures": 0,
+          "state": "closed"
+        }
+      },
+      "seconds": 0.0023012000019662082,
+      "headers": {}
+    },
+    {
+      "name": "Dependency recovery",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/Mohamad_Zuelghina/reports/incidents",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "by_severity": {
+          "High": 1
+        },
+        "by_status": {
+          "Open": 1
+        },
+        "total": 1
+      },
+      "seconds": 0.0033178000012412667,
+      "headers": {}
+    },
+    {
+      "name": "Circuit closed after recovery",
+      "method": "GET",
+      "url": "http://127.0.0.1:5106/Mohamad_Zuelghina/reports/dependencies",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "assets": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "incidents": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "logs": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "threats": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "users": {
+          "failures": 0,
+          "state": "closed"
+        },
+        "vulnerabilities": {
+          "failures": 0,
+          "state": "closed"
+        }
+      },
+      "seconds": 0.0015693000023020431,
+      "headers": {}
+    },
+    {
+      "name": "Asset persists after restart",
+      "method": "GET",
+      "url": "http://127.0.0.1:5102/Hasan_Zuelghina/assets/1",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": {
+        "criticality": "High",
+        "department": "IT",
+        "id": 1,
+        "ip_address": "192.0.2.10",
+        "location": null,
+        "name": "sprint2-d91e6336",
+        "operating_system": null,
+        "owner_id": 1,
+        "status": "Active",
+        "type": "Server"
+      },
+      "seconds": 0.0025660000028437935,
+      "headers": {}
+    },
+    {
+      "name": "Old token rejected after rotation",
+      "method": "GET",
+      "url": "http://127.0.0.1:5102/Hasan_Zuelghina/assets",
+      "expected": 401,
+      "status": 401,
+      "request": null,
+      "response": {
+        "message": "Invalid or expired token",
+        "status": "error"
+      },
+      "seconds": 0.0072779000001901295,
+      "headers": {}
+    },
+    {
+      "name": "Login admin",
+      "method": "POST",
+      "url": "http://127.0.0.1:5101/Khaled_Kanawati/users/login",
+      "expected": 200,
+      "status": 200,
+      "request": "[credentials omitted]",
+      "response": {
+        "token": "[redacted]",
+        "user": {
+          "created_at": "2026-12-02 21:19:54",
+          "department": "Security",
+          "email": "admin@example.test",
+          "full_name": "Demo Administrator",
+          "id": 1,
+          "last_login": "2026-12-02 21:23:16",
+          "role": "Admin",
+          "status": "Active",
+          "username": "admin"
+        }
+      },
+      "seconds": 0.06580200000098557,
+      "headers": {}
+    },
+    {
+      "name": "New token works after rotation",
+      "method": "GET",
+      "url": "http://127.0.0.1:5102/Hasan_Zuelghina/assets",
+      "expected": 200,
+      "status": 200,
+      "request": null,
+      "response": [
+        {
+          "criticality": "High",
+          "department": "IT",
+          "id": 1,
+          "ip_address": "192.0.2.10",
+          "location": null,
+          "name": "sprint2-d91e6336",
+          "operating_system": null,
+          "owner_id": 1,
+          "status": "Active",
+          "type": "Server"
+        }
+      ],
+      "seconds": 0.0018861000025935937,
+      "headers": {}
+    }
+  ]
+}
